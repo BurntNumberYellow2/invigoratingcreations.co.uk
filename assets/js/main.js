@@ -1,0 +1,410 @@
+/* ==========================================================================
+   Invigorating Creations LTD — Scroll Choreography & Interactive Funnels
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* 1. Sticky Header, Scroll Progress & Sticky Mobile App Bar */
+  var header = document.querySelector('.site-header');
+  var progressBar = document.querySelector('.scroll-progress__bar');
+  var stickyCta = document.querySelector('.mobile-sticky-cta');
+  var footer = document.querySelector('.site-footer');
+  var ticking = false;
+
+  function updateOnScroll() {
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    var docHeight = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    var ratio = Math.min(1, Math.max(0, scrollY / docHeight));
+
+    if (header) {
+      header.classList.toggle('is-scrolled', scrollY > 18);
+    }
+    if (progressBar) {
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+    if (stickyCta) {
+      var footerNear = false;
+      if (footer) {
+        var fRect = footer.getBoundingClientRect();
+        footerNear = fRect.top < window.innerHeight + 40;
+      }
+      stickyCta.classList.toggle('is-visible', scrollY > 360 && !footerNear);
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(updateOnScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+  updateOnScroll();
+
+  /* 2. Mobile Navigation Drawer */
+  var navToggle = document.querySelector('.nav-toggle');
+  var mobileDrawer = document.querySelector('.mobile-drawer');
+
+  function closeDrawer() {
+    if (!mobileDrawer || !navToggle) return;
+    mobileDrawer.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (navToggle && mobileDrawer) {
+    navToggle.addEventListener('click', function () {
+      var open = mobileDrawer.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) closeDrawer();
+    });
+  }
+
+  /* 3. Scroll-Driven Reveal Animations */
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var delay = parseInt(entry.target.getAttribute('data-delay') || '0', 10);
+          if (delay > 0) {
+            setTimeout(function () {
+              entry.target.classList.add('is-visible');
+            }, delay);
+          } else {
+            entry.target.classList.add('is-visible');
+          }
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* 4. Scroll-Spy Chapter Highlighter */
+  var chapterPills = document.querySelectorAll('[data-chapter-link]');
+  if (chapterPills.length > 0 && 'IntersectionObserver' in window) {
+    var sections = [];
+    chapterPills.forEach(function (pill) {
+      var id = pill.getAttribute('data-chapter-link');
+      var sec = document.getElementById(id);
+      if (sec) sections.push({ id: id, el: sec, pill: pill });
+    });
+
+    var spyObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          sections.forEach(function (s) {
+            s.pill.classList.toggle('is-current', s.el === entry.target);
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -55% 0px' });
+
+    sections.forEach(function (s) { spyObserver.observe(s.el); });
+  }
+
+  /* 5. Kinetic Scroll-Velocity & Drift Ticker */
+  var ticker1 = document.getElementById('tickerTrackPrimary');
+  var ticker2 = document.getElementById('tickerTrackSecondary');
+  if (ticker1 && !reducedMotion.matches) {
+    var drift1 = 0;
+    var drift2 = 0;
+    var lastScrollY = window.scrollY || 0;
+    var scrollBoost = 0;
+    var lastTime = performance.now();
+
+    window.addEventListener('scroll', function () {
+      var currentY = window.scrollY || 0;
+      var dy = currentY - lastScrollY;
+      lastScrollY = currentY;
+      scrollBoost = Math.max(-140, Math.min(140, scrollBoost + dy * 0.28));
+    }, { passive: true });
+
+    function animateTickers(now) {
+      if (reducedMotion.matches) return;
+      var dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      var w1 = ticker1.firstElementChild ? ticker1.firstElementChild.offsetWidth : 960;
+      if (w1 < 100) w1 = 960;
+
+      drift1 = (drift1 + dt * 28 + Math.abs(scrollBoost) * dt * 1.4) % w1;
+      scrollBoost *= 0.92;
+
+      ticker1.style.transform = 'translate3d(' + (-drift1).toFixed(2) + 'px, 0, 0)';
+
+      if (ticker2) {
+        var w2 = ticker2.firstElementChild ? ticker2.firstElementChild.offsetWidth : 960;
+        if (w2 < 100) w2 = 960;
+        drift2 = (drift2 + dt * 20 + Math.abs(scrollBoost) * dt * 1.1) % w2;
+        ticker2.style.transform = 'translate3d(' + (-(w2 - drift2)).toFixed(2) + 'px, 0, 0)';
+      }
+
+      window.requestAnimationFrame(animateTickers);
+    }
+    window.requestAnimationFrame(animateTickers);
+  }
+
+  /* 6. Interactive Widget: OptiSpender Live UK Unit-Price & Loyalty Simulator */
+  var simContainer = document.querySelector('[data-opti-sim]');
+  if (simContainer) {
+    var scenarios = {
+      coffee: {
+        unit: '/ 100g',
+        noteOff: 'Without loyalty cards, Aldi wins on pure unit price despite a smaller jar.',
+        noteOn: 'Loyalty active: Supermarket B drops from £3.75 to £2.65/100g — saving 29% per kg!',
+        items: [
+          { store: 'Supermarket A (Standard Jar)', pack: '200g Gold Roast', regular: 6.50, loyalty: 6.50, unitMult: 0.5 },
+          { store: 'Supermarket B (Loyalty Promo)', pack: '190g Shrinkflated Jar', regular: 7.12, loyalty: 5.04, loyaltyName: 'Loyalty Deal', unitMult: 1 / 1.9 },
+          { store: 'Discounter C (Everyday Value)', pack: '200g Rich Roast', regular: 5.58, loyalty: 5.58, unitMult: 0.5 }
+        ]
+      },
+      oliveoil: {
+        unit: '/ Litre',
+        noteOff: 'A "cheaper" £5.40 bottle is actually £10.80/L — the 750ml bottle saves £1.87/L!',
+        noteOn: 'Loyalty active: The 1L Bulk Bottle with loyalty card drops to £8.20/L — true best value.',
+        items: [
+          { store: 'Small Bottle "Low Sticker"', pack: '500ml Extra Virgin', regular: 5.40, loyalty: 5.40, unitMult: 2.0 },
+          { store: 'Mid-Size Family Bottle', pack: '750ml Extra Virgin', regular: 6.70, loyalty: 6.70, unitMult: 1 / 0.75 },
+          { store: '1L Tin (Loyalty Card Offer)', pack: '1000ml Extra Virgin', regular: 10.50, loyalty: 8.20, loyaltyName: 'Cardholder Price', unitMult: 1.0 }
+        ]
+      },
+      cereal: {
+        unit: '/ kg',
+        noteOff: 'The 450g box looks cheap at £2.50, but costs £5.56/kg vs £4.44/kg on the 720g box.',
+        noteOn: 'Loyalty active: The 630g Loyalty pack drops to £3.97/kg — beating the jumbo box!',
+        items: [
+          { store: 'Standard Box', pack: '450g Oat Clusters', regular: 2.50, loyalty: 2.50, unitMult: 1 / 0.45 },
+          { store: 'Loyalty Promo Box', pack: '630g Oat Clusters', regular: 3.65, loyalty: 2.50, loyaltyName: 'Loyalty Price', unitMult: 1 / 0.63 },
+          { store: 'Jumbo Value Box', pack: '720g Oat Clusters', regular: 3.20, loyalty: 3.20, unitMult: 1 / 0.72 }
+        ]
+      }
+    };
+
+    var currentKey = 'coffee';
+    var loyaltyActive = true;
+    var rowsBox = simContainer.querySelector('[data-sim-rows]');
+    var noteBox = simContainer.querySelector('[data-sim-note]');
+    var loyaltyBtn = simContainer.querySelector('[data-loyalty-btn]');
+    var tabBtns = simContainer.querySelectorAll('[data-sim-tab]');
+
+    function renderSim() {
+      var sc = scenarios[currentKey];
+      if (!sc || !rowsBox) return;
+
+      var computed = sc.items.map(function (it) {
+        var price = loyaltyActive ? it.loyalty : it.regular;
+        var unitPrice = price * it.unitMult;
+        return {
+          store: it.store,
+          pack: it.pack,
+          price: price,
+          wasRegular: loyaltyActive && it.loyalty < it.regular ? it.regular : null,
+          loyaltyName: it.loyaltyName,
+          unitPrice: unitPrice
+        };
+      });
+
+      var minUnit = Math.min.apply(null, computed.map(function (c) { return c.unitPrice; }));
+
+      rowsBox.innerHTML = computed.map(function (c) {
+        var isWin = Math.abs(c.unitPrice - minUnit) < 0.005;
+        var shelfHtml = '£' + c.price.toFixed(2);
+        if (c.wasRegular) {
+          shelfHtml += ' <span style="text-decoration:line-through;color:#64748b;font-size:11.5px;">£' + c.wasRegular.toFixed(2) + '</span>';
+        }
+        return (
+          '<div class="sim-row' + (isWin ? ' is-winner' : '') + '">' +
+            '<div class="sim-store">' +
+              '<span>' + c.store + '</span>' +
+              '<span class="sim-pack">' + c.pack + (c.wasRegular ? ' • ' + c.loyaltyName : '') + '</span>' +
+            '</div>' +
+            '<div class="sim-shelf">Shelf: ' + shelfHtml + '</div>' +
+            '<div class="sim-unit">' +
+              '<span class="sim-unit__val">£' + c.unitPrice.toFixed(2) + ' ' + sc.unit + '</span>' +
+              '<span class="sim-unit__tag">' + (isWin ? '✓ Best True Value' : 'Higher Unit Cost') + '</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      if (noteBox) {
+        noteBox.textContent = loyaltyActive ? sc.noteOn : sc.noteOff;
+      }
+      if (loyaltyBtn) {
+        loyaltyBtn.setAttribute('aria-pressed', loyaltyActive ? 'true' : 'false');
+      }
+    }
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentKey = btn.getAttribute('data-sim-tab');
+        tabBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        renderSim();
+      });
+    });
+
+    if (loyaltyBtn) {
+      loyaltyBtn.addEventListener('click', function () {
+        loyaltyActive = !loyaltyActive;
+        renderSim();
+      });
+    }
+
+    renderSim();
+  }
+
+  /* 7. Interactive Widget: Saffronstead 5-Era Homestead Evolution Explorer */
+  var eraExplorer = document.querySelector('[data-era-explorer]');
+  if (eraExplorer) {
+    var basePath = eraExplorer.getAttribute('data-asset-prefix') || '';
+    var eras = [
+      {
+        title: 'Tier 1 — Raw Wilderness & Hand-Cleared Plots',
+        desc: 'Carve your first homestead out of untamed woodland. Plant organic wheat and pumpkin patches, tend your starter chicken coop, and wear real dynamic mud footsteps into the terrain as you haul baskets by hand.',
+        img: basePath + 'assets/images/saffronstead-diorama.png',
+        alt: 'Saffronstead Tier 1 isometric red barn surrounded by forest and starter wheat plot',
+        chips: ['Dynamic Mud Paths', 'Starter Coop & Wheat', '100% Offline Ready']
+      },
+      {
+        title: 'Tier 2 — Roadside Market Stand & Visitor Orders',
+        desc: 'Open your bustling roadside market stand! Serve smart visitors arriving with multi-crop order cards, upgrade your Woven Basket and Leather Boots for faster hauling, and build daily check-in streaks.',
+        img: basePath + 'assets/images/saffronstead-orders.png',
+        alt: 'Saffronstead farmer near chicken pen fulfilling live wheat and egg order cards',
+        chips: ['Smart Visitor AI', 'Order Cards', 'Gear Upgrades']
+      },
+      {
+        title: 'Tier 3 — River Logistics & Building Evolution',
+        desc: 'Harness riverside plots with Water Purifiers, timber bridges, and watermills. Evolve every barn, pen, and crop patch across tiered visual & productivity upgrades while unlocking Tailor avatar cosmetics.',
+        img: basePath + 'assets/images/saffronstead-upgrades.png',
+        alt: 'Saffronstead riverside farm plots with live building and gear upgrade panels',
+        chips: ['Water Purifiers', 'Multi-Plot Expansion', 'Tailor Cosmetics']
+      },
+      {
+        title: 'Tier 4 — Automated Farm Bots & Seasonal Events',
+        desc: 'Deploy tireless autonomous farm bots to harvest, water, and ferry produce along your worn road network. Compete in Level 5+ Public Global Leaderboards via Google Play Games.',
+        img: basePath + 'assets/images/saffronstead-valley.png',
+        alt: 'Saffronstead thriving 3D isometric farm valley with full crop network and market',
+        chips: ['Autonomous Farm Bots', 'Level 5+ Leaderboards', 'Seasonal Events']
+      },
+      {
+        title: 'Tier 5 — Futuristic Convoy Contracts & Prestige Empire',
+        desc: 'Scale into a high-tech agricultural powerhouse! Fulfil massive timed convoy contracts, Prestige your homestead for permanent multipliers, and climb the global Lifetime Coins & Prestige rankings.',
+        img: basePath + 'assets/images/saffronstead-valley.png',
+        alt: 'Saffronstead full-scale farm and convoy market empire',
+        chips: ['Convoy Contracts', 'Prestige Multipliers', 'Play Games Achievements']
+      }
+    ];
+
+    var eraBtns = eraExplorer.querySelectorAll('[data-era-idx]');
+    var eraImg = eraExplorer.querySelector('[data-era-img]');
+    var eraTitle = eraExplorer.querySelector('[data-era-title]');
+    var eraDesc = eraExplorer.querySelector('[data-era-desc]');
+    var eraChips = eraExplorer.querySelector('[data-era-chips]');
+
+    function selectEra(idx) {
+      var e = eras[idx];
+      if (!e) return;
+      eraBtns.forEach(function (b, i) {
+        b.classList.toggle('is-active', i === idx);
+        b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+      if (eraImg) {
+        eraImg.src = e.img;
+        eraImg.alt = e.alt;
+      }
+      if (eraTitle) eraTitle.textContent = e.title;
+      if (eraDesc) eraDesc.textContent = e.desc;
+      if (eraChips) {
+        eraChips.innerHTML = e.chips.map(function (c) {
+          return '<span class="chip">' + c + '</span>';
+        }).join('');
+      }
+    }
+
+    eraBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = parseInt(btn.getAttribute('data-era-idx') || '0', 10);
+        selectEra(idx);
+      });
+    });
+  }
+
+  /* 8. Copy-to-Clipboard Buttons */
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    var timer = null;
+    btn.addEventListener('click', function () {
+      var val = btn.getAttribute('data-copy') || '';
+      var labelEl = btn.querySelector('[data-copy-label]') || btn;
+      var orig = labelEl.getAttribute('data-orig') || labelEl.textContent;
+      labelEl.setAttribute('data-orig', orig);
+
+      function done() {
+        btn.classList.add('is-copied');
+        labelEl.textContent = 'Copied!';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          labelEl.textContent = orig;
+        }, 2000);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done).catch(function () {
+          fallbackCopy(val);
+          done();
+        });
+      } else {
+        fallbackCopy(val);
+        done();
+      }
+    });
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  /* 9. Client-Side Contact Form Mailto Generator */
+  var contactForm = document.getElementById('studioContactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = (document.getElementById('cf-name').value || '').trim();
+      var email = (document.getElementById('cf-email').value || '').trim();
+      var topic = (document.getElementById('cf-topic').value || 'General').trim();
+      var message = (document.getElementById('cf-message').value || '').trim();
+      var subject = '[' + topic + '] Contact from ' + (name || 'Website Visitor');
+      var body = 'Name: ' + name + '\nEmail: ' + email + '\nApp / Topic: ' + topic + '\n\nMessage:\n' + message;
+      var statusEl = document.getElementById('cf-status');
+      if (statusEl) statusEl.textContent = 'Opening your email client...';
+      window.location.href = 'mailto:HardenedWatchstrap10@proton.me?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  }
+})();

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://invigoratingcreations.co.uk/sitemap.xml
