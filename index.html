@@ -3,23 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Invigorating Creations LTD — UK Software & 3D Game Studio</title>
-  <meta name="description" content="Invigorating Creations LTD is an independent UK software and game studio building OptiSpender (UK supermarket unit-price optimiser) and Saffronstead (3D farm & market tycoon)." />
+  <title>Invigorating Creations LTD — UK Software Engineering & 3D Game Studio</title>
+  <meta name="description" content="Invigorating Creations LTD is an independent UK software and game studio engineering OptiSpender (UK supermarket unit-price optimiser) and Saffronstead (3D farm & market tycoon)." />
   <link rel="canonical" href="https://invigoratingcreations.co.uk/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Invigorating Creations LTD" />
-  <meta property="og:title" content="Invigorating Creations LTD — UK Software & 3D Game Studio" />
-  <meta property="og:description" content="Invigorating Creations LTD is an independent UK software and game studio building OptiSpender (UK supermarket unit-price optimiser) and Saffronstead (3D farm & market tycoon)." />
+  <meta property="og:title" content="Invigorating Creations LTD — UK Software Engineering & 3D Game Studio" />
+  <meta property="og:description" content="Invigorating Creations LTD is an independent UK software and game studio engineering OptiSpender (UK supermarket unit-price optimiser) and Saffronstead (3D farm & market tycoon)." />
   <meta property="og:url" content="https://invigoratingcreations.co.uk/" />
   <meta property="og:image" content="https://invigoratingcreations.co.uk/assets/images/saffronstead-valley.png" />
-  <meta name="theme-color" content="#060911" />
+  <meta name="theme-color" content="#050811" />
   <link rel="icon" type="image/png" href="assets/images/optispender-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+  </div>
+
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar"></div></div>
 
   <header class="site-header">
@@ -41,6 +48,7 @@
       </nav>
 
       <div class="nav-actions">
+        <span class="status-beacon" title="2 Flagship Apps Live on Google Play"><span class="beacon-dot"></span>2 LIVE APPS</span>
         <a class="btn btn--ghost-amber btn--sm btn--nav-cta" href="./#projects">Explore Apps</a>
         <button class="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -78,22 +86,22 @@
   <section class="hero">
     <div class="container">
       <div class="hero-grid">
-        <div class="hero-copy" data-reveal="up">
-          <span class="eyebrow"><span class="eyebrow__dot"></span>Independent UK Software &amp; Game Studio</span>
-          <h1 class="display-title">
-            Smart Utility Apps &amp; <span class="text-gradient-amber">Richly Crafted</span> Worlds.
+        <div class="hero-copy">
+          <span class="eyebrow" data-reveal="up" data-delay="0"><span class="eyebrow__dot"></span>Independent UK Software &amp; 3D Game Studio</span>
+          <h1 class="display-title" data-reveal="up" data-delay="80">
+            Precision Software &amp; <span class="text-gradient-amber">Living 3D Worlds</span> Built to Perform.
           </h1>
-          <p class="lead">
-            Invigorating Creations LTD builds fast, purposeful Android experiences — from real-time UK supermarket unit-price intelligence in <strong>OptiSpender</strong> to deep, offline-capable 3D farm and logistics mastery in <strong>Saffronstead</strong>.
+          <p class="lead" data-reveal="up" data-delay="160">
+            <strong>Invigorating Creations LTD</strong> engineers high-craft Android applications — from real-time UK supermarket unit-price intelligence in <strong>OptiSpender</strong> to deep, autonomous 3D farm and convoy logistics in <strong>Saffronstead</strong>.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="#projects">Explore Flagship Projects &darr;</a>
-            <a class="btn btn--secondary" href="contact/">Partner or Contact Studio</a>
+          <div class="hero-actions" data-reveal="up" data-delay="240">
+            <a class="btn btn--primary" href="#projects">Explore Flagship Releases &darr;</a>
+            <a class="btn btn--secondary" href="#chapter-engineering">Inspect Our Architecture</a>
           </div>
         </div>
 
-        <div class="hero-stage" data-reveal="scale" data-delay="120">
-          <article class="stage-card stage-card--cyan">
+        <div class="hero-stage" data-reveal="scale" data-delay="200">
+          <article class="stage-card stage-card--cyan spotlight-surface spotlight-surface--cyan beam-border">
             <div class="stage-card__top">
               <div class="app-pill">
                 <img class="app-pill__icon" src="assets/images/optispender-logo.png" alt="OptiSpender App Icon" />
@@ -104,16 +112,16 @@
               </div>
               <span class="eyebrow eyebrow--cyan" style="padding:4px 10px;font-size:10.5px;">Tools &bull; Android</span>
             </div>
-            <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">
-              Beat shrinkflation across Tesco, Asda, Sainsbury's, Morrisons, Aldi &amp; Iceland. Normalise £/kg &amp; £/L instantly and unlock true loyalty basket savings.
+            <p style="font-size:13.8px;color:var(--text-muted);margin-bottom:15px;">
+              Outsmart shrinkflation across Tesco, Asda, Sainsbury's, Morrisons, Aldi &amp; Iceland. Instant £/kg &amp; £/L normalisation + loyalty basket savings.
             </p>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <a class="btn btn--cyan btn--sm" href="optispender/">View App Showcase &rarr;</a>
+              <a class="btn btn--cyan btn--sm" href="optispender/">Open App Showcase &rarr;</a>
               <a class="btn btn--secondary btn--sm" href="https://play.google.com/store/apps/details?id=com.invigoratingcreations.optispender&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">Google Play &nearr;</a>
             </div>
           </article>
 
-          <article class="stage-card stage-card--amber">
+          <article class="stage-card stage-card--amber spotlight-surface">
             <div class="stage-card__top">
               <div class="app-pill">
                 <img class="app-pill__icon" src="assets/images/saffronstead-diorama.png" alt="Saffronstead 3D Barn Icon" />
@@ -124,39 +132,39 @@
               </div>
               <span class="eyebrow" style="padding:4px 10px;font-size:10.5px;">Games &bull; 3D Tycoon</span>
             </div>
-            <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">
-              Evolve across 5 distinct eras from raw woodland &amp; dynamic mud lanes to autonomous farm bots, convoy contracts, and global Play Games leaderboards.
+            <p style="font-size:13.8px;color:var(--text-muted);margin-bottom:15px;">
+              Evolve across 5 eras from raw woodland &amp; dynamic mud footpaths to autonomous farm bots, convoy contracts, and global Play Games leaderboards.
             </p>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <a class="btn btn--primary btn--sm" href="saffronstead/">Explore the World &rarr;</a>
+              <a class="btn btn--primary btn--sm" href="saffronstead/">Explore 3D World &rarr;</a>
               <a class="btn btn--secondary btn--sm" href="https://play.google.com/store/apps/details?id=com.invigoratingcreations.saffronstead&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">Google Play &nearr;</a>
             </div>
           </article>
         </div>
       </div>
 
-      <div class="metrics-strip" data-reveal="up" data-delay="180">
-        <div class="metric-card">
-          <div class="metric-card__val text-gradient-cyan">6+ Grocers</div>
+      <div class="metrics-strip" data-reveal="up" data-delay="280">
+        <div class="metric-card spotlight-surface spotlight-surface--cyan">
+          <div class="metric-card__val text-gradient-cyan" data-count-to="6" data-count-suffix="+ Grocers">6+ Grocers</div>
           <div class="metric-card__label">Cross-UK supermarket unit-price tracking</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-card__val text-gradient-amber">5 Eras</div>
+        <div class="metric-card spotlight-surface">
+          <div class="metric-card__val text-gradient-amber" data-count-to="5" data-count-suffix=" Eras">5 Eras</div>
           <div class="metric-card__label">Wilderness-to-futuristic 3D farm evolution</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-card__val">UK GDPR</div>
-          <div class="metric-card__label">Privacy-first architecture &amp; clear policies</div>
+        <div class="metric-card spotlight-surface spotlight-surface--cyan">
+          <div class="metric-card__val" data-count-to="60" data-count-suffix=" FPS">60 FPS</div>
+          <div class="metric-card__label">Smooth mobile simulation &amp; UI responsiveness</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-card__val">Android</div>
-          <div class="metric-card__label">Live on Google Play with native performance</div>
+        <div class="metric-card spotlight-surface">
+          <div class="metric-card__val" data-count-to="100" data-count-suffix="% UK GDPR">100% UK GDPR</div>
+          <div class="metric-card__label">Privacy-first architecture &amp; zero data resale</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Kinetic Scroll-Velocity Ticker -->
+  <!-- Dual Counter-Scrolling Kinetic Ticker Ribbons -->
   <div class="ticker-band" aria-hidden="true">
     <div class="ticker-track" id="tickerTrackPrimary">
       <div class="ticker-group">
@@ -165,7 +173,6 @@
         <span class="ticker-item ticker-item--emerald">UNIT-PRICE NORMALISATION (£/KG &amp; £/L)</span><span class="ticker-sep"></span>
         <span class="ticker-item ticker-item--amber">SAFFRONSTEAD 3D FARM &amp; MARKET TYCOON</span><span class="ticker-sep"></span>
         <span class="ticker-item">DYNAMIC MUD TERRAIN &amp; AUTOMATION BOTS</span><span class="ticker-sep"></span>
-        <span class="ticker-item ticker-item--cyan">BUILT IN THE UNITED KINGDOM</span><span class="ticker-sep"></span>
       </div>
       <div class="ticker-group">
         <span class="ticker-item ticker-item--amber">INVIGORATING CREATIONS LTD</span><span class="ticker-sep"></span>
@@ -173,7 +180,22 @@
         <span class="ticker-item ticker-item--emerald">UNIT-PRICE NORMALISATION (£/KG &amp; £/L)</span><span class="ticker-sep"></span>
         <span class="ticker-item ticker-item--amber">SAFFRONSTEAD 3D FARM &amp; MARKET TYCOON</span><span class="ticker-sep"></span>
         <span class="ticker-item">DYNAMIC MUD TERRAIN &amp; AUTOMATION BOTS</span><span class="ticker-sep"></span>
-        <span class="ticker-item ticker-item--cyan">BUILT IN THE UNITED KINGDOM</span><span class="ticker-sep"></span>
+      </div>
+    </div>
+    <div class="ticker-track" id="tickerTrackSecondary" style="opacity:0.72;">
+      <div class="ticker-group">
+        <span class="ticker-item">KOTLIN &amp; C# SYSTEMS ENGINEERING</span><span class="ticker-sep"></span>
+        <span class="ticker-item ticker-item--cyan">LOYALTY BASKET OPTIMISER</span><span class="ticker-sep"></span>
+        <span class="ticker-item ticker-item--emerald">100% OFFLINE LOCAL SAVES</span><span class="ticker-sep"></span>
+        <span class="ticker-item ticker-item--amber">GOOGLE PLAY GAMES GLOBAL LEADERBOARDS</span><span class="ticker-sep"></span>
+        <span class="ticker-item">REGISTERED IN ENGLAND &amp; WALES</span><span class="ticker-sep"></span>
+      </div>
+      <div class="ticker-group">
+        <span class="ticker-item">KOTLIN &amp; C# SYSTEMS ENGINEERING</span><span class="ticker-sep"></span>
+        <span class="ticker-item ticker-item--cyan">LOYALTY BASKET OPTIMISER</span><span class="ticker-sep"></span>
+        <span class="ticker-item ticker-item--emerald">100% OFFLINE LOCAL SAVES</span><span class="ticker-sep"></span>
+        <span class="ticker-item ticker-item--amber">GOOGLE PLAY GAMES GLOBAL LEADERBOARDS</span><span class="ticker-sep"></span>
+        <span class="ticker-item">REGISTERED IN ENGLAND &amp; WALES</span><span class="ticker-sep"></span>
       </div>
     </div>
   </div>
@@ -182,19 +204,20 @@
   <section class="section" id="projects">
     <div class="container">
       <div class="section-header" data-reveal="up">
-        <span class="eyebrow"><span class="eyebrow__dot"></span>Flagship Releases</span>
-        <h2 class="section-title">Two Distinct Worlds. One Standard of Craft.</h2>
-        <p class="lead">Scroll through our live product line — engineered for instant everyday utility and deep simulation replayability.</p>
+        <span class="eyebrow"><span class="eyebrow__dot"></span>Product Portfolio</span>
+        <h2 class="section-title">Two Flagship Releases. Engineered From the Ground Up.</h2>
+        <p class="lead">Interactive tools that put real pounds back in UK household pockets, and rich 3D simulation systems that reward deep strategic play.</p>
       </div>
 
       <div class="chapter-nav" aria-label="Showcase Chapters">
         <a class="chapter-pill is-current" href="#chapter-optispender" data-chapter-link="chapter-optispender">01 &bull; OptiSpender</a>
         <a class="chapter-pill" href="#chapter-saffronstead" data-chapter-link="chapter-saffronstead">02 &bull; Saffronstead</a>
-        <a class="chapter-pill" href="#chapter-studio" data-chapter-link="chapter-studio">03 &bull; Studio Pillars</a>
+        <a class="chapter-pill" href="#chapter-engineering" data-chapter-link="chapter-engineering">03 &bull; Code &amp; Telemetry</a>
+        <a class="chapter-pill" href="#chapter-studio" data-chapter-link="chapter-studio">04 &bull; Studio Pillars</a>
       </div>
 
       <!-- Chapter 01: OptiSpender -->
-      <div class="spotlight spotlight--opti" id="chapter-optispender" data-reveal="up" style="margin-bottom:44px;">
+      <div class="spotlight spotlight--opti spotlight-surface spotlight-surface--cyan" id="chapter-optispender" data-reveal="up" style="margin-bottom:44px;">
         <div class="spotlight-grid">
           <div>
             <span class="eyebrow eyebrow--cyan"><span class="eyebrow__dot"></span>Chapter 01 &bull; Smart Household Finance</span>
@@ -208,7 +231,7 @@
               <li><span class="check-icon check-icon--cyan">&#10003;</span><span><strong>Loyalty &amp; Budget Optimiser:</strong> Factor in loyalty card deals, log expense targets, and start free (or unlock Pro for £2.49/mo).</span></li>
             </ul>
             <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <a class="btn btn--cyan" href="optispender/">Explore Full OptiSpender Funnel &rarr;</a>
+              <a class="btn btn--cyan" href="optispender/">Explore OptiSpender Showcase &rarr;</a>
               <a class="play-badge play-badge--cyan" href="https://play.google.com/store/apps/details?id=com.invigoratingcreations.optispender&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">
       <svg class="play-badge__icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M3.5 2.4C3.2 2.7 3 3.1 3 3.6v16.8c0 .5.2.9.5 1.2L13.5 12 3.5 2.4z"/><path fill="#34A853" d="M3.5 2.4L13.5 12l3.2-3.1L5.1 2.2c-.6-.35-1.2-.2-1.6.2z"/><path fill="#FBBC05" d="M16.7 8.9L13.5 12l3.2 3.1 3.9-2.25c.8-.45.8-1.25 0-1.7L16.7 8.9z"/><path fill="#EA4335" d="M13.5 12l-10 9.6c.4.4 1 .55 1.6.2l11.6-6.7L13.5 12z"/></svg>
       <span class="play-badge__copy">
@@ -219,12 +242,12 @@
             </div>
           </div>
 
-          <div>
-            <div class="sim-card" data-opti-sim>
+          <div data-scroll-scrub="-22">
+            <div class="sim-card spotlight-surface spotlight-surface--cyan beam-border" data-opti-sim>
       <div class="sim-header">
         <div>
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:3px;">Interactive Live Preview</div>
-          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;">UK Unit-Price &amp; Loyalty Normaliser</div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:3px;">Interactive Live Telemetry</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17.5px;">UK Unit-Price &amp; Loyalty Normaliser</div>
         </div>
         <button type="button" class="loyalty-toggle" data-loyalty-btn aria-pressed="true">
           <span>Loyalty Cards</span>
@@ -246,11 +269,11 @@
       </div>
 
       <!-- Chapter 02: Saffronstead -->
-      <div class="spotlight spotlight--saffron" id="chapter-saffronstead" data-reveal="up">
+      <div class="spotlight spotlight--saffron spotlight-surface" id="chapter-saffronstead" data-reveal="up">
         <div class="spotlight-grid spotlight-grid--reverse">
-          <div>
+          <div data-scroll-scrub="-20">
             <div style="display:grid;gap:12px;">
-              <img src="assets/images/saffronstead-valley.png" alt="Saffronstead 3D isometric farm valley with red barn, river, wheat fields, and roadside market" style="width:100%;border-radius:16px;border:1px solid rgba(245,158,11,0.35);box-shadow:var(--shadow-lg);" />
+              <img src="assets/images/saffronstead-valley.png" alt="Saffronstead 3D isometric farm valley with red barn, river, wheat fields, and roadside market" style="width:100%;border-radius:16px;border:1px solid rgba(245,158,11,0.38);box-shadow:var(--shadow-lg);" />
               <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
                 <img src="assets/images/saffronstead-diorama.png" alt="Saffronstead 3D barn diorama" style="border-radius:12px;border:1px solid var(--border);aspect-ratio:1/1;object-fit:cover;" />
                 <img src="assets/images/saffronstead-orders.png" alt="Saffronstead farmer order cards gameplay" style="border-radius:12px;border:1px solid var(--border);aspect-ratio:1/1;object-fit:cover;" />
@@ -271,7 +294,7 @@
               <li><span class="check-icon check-icon--amber">&#10003;</span><span><strong>Play Games Leaderboards &amp; Prestige:</strong> Unlock Level 5+ Global Leaderboards, achievements, Tailor cosmetics, and Prestige multipliers.</span></li>
             </ul>
             <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <a class="btn btn--primary" href="saffronstead/">Explore Full Saffronstead Showcase &rarr;</a>
+              <a class="btn btn--primary" href="saffronstead/">Explore Saffronstead Showcase &rarr;</a>
               <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.invigoratingcreations.saffronstead&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">
       <svg class="play-badge__icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M3.5 2.4C3.2 2.7 3 3.1 3 3.6v16.8c0 .5.2.9.5 1.2L13.5 12 3.5 2.4z"/><path fill="#34A853" d="M3.5 2.4L13.5 12l3.2-3.1L5.1 2.2c-.6-.35-1.2-.2-1.6.2z"/><path fill="#FBBC05" d="M16.7 8.9L13.5 12l3.2 3.1 3.9-2.25c.8-.45.8-1.25 0-1.7L16.7 8.9z"/><path fill="#EA4335" d="M13.5 12l-10 9.6c.4.4 1 .55 1.6.2l11.6-6.7L13.5 12z"/></svg>
       <span class="play-badge__copy">
@@ -286,38 +309,103 @@
     </div>
   </section>
 
-  <!-- Chapter 03: Studio Philosophy -->
+  <!-- Chapter 03: Live Engineering Architecture & Code Telemetry -->
+  <section class="section section--tight" id="chapter-engineering">
+    <div class="container">
+      <div class="section-header" data-reveal="up">
+        <span class="eyebrow eyebrow--cyan"><span class="eyebrow__dot"></span>Chapter 03 &bull; Technical Craftsmanship</span>
+        <h2 class="section-title">Inside Our Stack: Clean Systems, Native Speed.</h2>
+        <p class="lead">We write lean, deterministic code across Kotlin, C#, and modern web architectures — built for instant mobile startup, offline resilience, and strict UK data privacy.</p>
+      </div>
+
+      <div data-reveal="up" data-delay="80">
+        <div class="bento-console">
+      <div class="code-window spotlight-surface spotlight-surface--cyan" data-code-console>
+        <div class="code-window__bar">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-muted);">invigorating-core // studio-runtime</span>
+          </div>
+          <div class="code-tabs" role="tablist" aria-label="Studio Engineering Modules">
+            <button type="button" class="code-tab is-active" data-code-tab="0" aria-selected="true">UnitNormaliser.kt</button>
+            <button type="button" class="code-tab" data-code-tab="1" aria-selected="false">TerrainWearSystem.cs</button>
+            <button type="button" class="code-tab" data-code-tab="2" aria-selected="false">PrivacyShield.uk</button>
+          </div>
+        </div>
+        <div class="code-cycle-progress" aria-hidden="true"><div class="code-cycle-progress__fill" data-code-fill></div></div>
+        <div class="code-window__body">
+          <pre data-code-pre></pre>
+        </div>
+        <div class="code-window__footer">
+          <span data-code-status>Kotlin &bull; Android Runtime &bull; Compute: 1.4ms</span>
+          <span style="color:var(--emerald-bright);">&#9679; Hover to inspect &bull; Auto-cycling</span>
+        </div>
+      </div>
+
+      <div class="telemetry-stack">
+        <div class="telemetry-tile spotlight-surface spotlight-surface--cyan">
+          <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--cyan);">Real-Time Performance</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;margin-top:4px;">Native 60 FPS &amp; Sub-2ms Logic</div>
+            <p style="font-size:13.2px;color:var(--text-muted);margin-top:6px;">Zero bloated web wrappers. Purpose-built Android data engines and batched 3D isometric rendering.</p>
+          </div>
+          <div class="telemetry-bars" aria-hidden="true">
+            <span style="height:58%"></span>
+            <span style="height:82%"></span>
+            <span style="height:95%"></span>
+            <span style="height:70%"></span>
+            <span style="height:90%"></span>
+            <span style="height:76%"></span>
+            <span style="height:100%"></span>
+          </div>
+        </div>
+
+        <div class="telemetry-tile spotlight-surface">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);">UK Studio Credentials</span>
+            <span class="status-beacon" style="padding:3px 9px;font-size:10px;"><span class="beacon-dot"></span>VERIFIED</span>
+          </div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;">Registered in England &amp; Wales</div>
+          <p style="font-size:13.2px;color:var(--text-muted);">Company No. <strong>17358298</strong> &bull; Full UK GDPR compliance, encrypted TLS transport, and official Google Play Billing.</p>
+        </div>
+      </div>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 04: Studio Philosophy -->
   <section class="section section--tight" id="chapter-studio">
     <div class="container">
       <div class="section-header section-header--center" data-reveal="up">
-        <span class="eyebrow eyebrow--emerald"><span class="eyebrow__dot"></span>Chapter 03 &bull; How We Build</span>
+        <span class="eyebrow eyebrow--emerald"><span class="eyebrow__dot"></span>Chapter 04 &bull; Studio DNA</span>
         <h2 class="section-title">Engineered in the UK. Built Around Respect for the User.</h2>
-        <p class="lead">Whether saving households money at the till or simulating a living 3D homestead, every Invigorating Creations release follows three non-negotiable principles.</p>
+        <p class="lead">Whether saving households money at the till or simulating a living 3D homestead, every Invigorating Creations release follows three core principles.</p>
       </div>
 
       <div class="grid-3">
-        <article class="feature-card feature-card--cyan" data-reveal="up" data-delay="0">
+        <article class="feature-card feature-card--cyan spotlight-surface spotlight-surface--cyan" data-reveal="up" data-delay="0">
           <div class="feature-card__icon feature-card__icon--cyan">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           </div>
-          <h3 class="feature-card__title">Precision Engineering</h3>
-          <p class="feature-card__text">Clean data pipelines, instant unit normalisation, and responsive native Android interfaces designed for one-handed mobile clarity.</p>
+          <h3 class="feature-card__title">Precision Data &amp; UX</h3>
+          <p class="feature-card__text">Clean data pipelines, instant unit normalisation, and responsive native Android interfaces designed for effortless one-handed mobile clarity.</p>
         </article>
 
-        <article class="feature-card feature-card--amber" data-reveal="up" data-delay="90">
+        <article class="feature-card feature-card--amber spotlight-surface" data-reveal="up" data-delay="90">
           <div class="feature-card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
           </div>
-          <h3 class="feature-card__title">Delightful Visual Craft</h3>
-          <p class="feature-card__text">Tactile feedback, dynamic mud terrain that remembers your routes, and rewarding 5-tier architectural upgrades that feel alive.</p>
+          <h3 class="feature-card__title">Tactile Simulation Craft</h3>
+          <p class="feature-card__text">Dynamic mud terrain that remembers your routes, autonomous bot logistics, and rewarding 5-tier architectural upgrades that feel genuinely alive.</p>
         </article>
 
-        <article class="feature-card" data-reveal="up" data-delay="180">
+        <article class="feature-card spotlight-surface" data-reveal="up" data-delay="180">
           <div class="feature-card__icon feature-card__icon--emerald">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <h3 class="feature-card__title">Player &amp; Privacy First</h3>
-          <p class="feature-card__text">Transparent UK GDPR compliance, offline-friendly design, no data selling, and straightforward Google Play subscription &amp; consent controls.</p>
+          <p class="feature-card__text">Transparent UK GDPR compliance, offline-friendly saves, zero personal data selling, and straightforward Google Play subscription &amp; consent controls.</p>
         </article>
       </div>
     </div>
@@ -326,13 +414,13 @@
   <!-- Official Channel & Direct Contact Banner -->
   <section class="section section--tight">
     <div class="container">
-      <div class="spotlight" data-reveal="scale" style="padding:34px;">
+      <div class="spotlight spotlight-surface beam-border" data-reveal="scale" style="padding:36px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-          <div style="max-width:600px;">
-            <span class="eyebrow"><span class="eyebrow__dot"></span>Watch Demos &amp; Get Support</span>
-            <h2 class="section-title" style="font-size:clamp(1.45rem,2.6vw,2.1rem);margin-top:10px;">See Our Apps in Action or Reach the Studio Directly</h2>
+          <div style="max-width:620px;">
+            <span class="eyebrow"><span class="eyebrow__dot"></span>Watch Demos &amp; Connect</span>
+            <h2 class="section-title" style="font-size:clamp(1.45rem,2.6vw,2.15rem);margin-top:10px;">See Our Apps in Action or Reach the Studio Directly</h2>
             <p style="color:var(--text-muted);font-size:14.5px;margin-top:8px;">
-              Watch product walkthroughs and UK grocery savings tips on our official YouTube channel <strong>@Opti-Spender</strong>, or contact our UK team for support and partnerships.
+              Watch product walkthroughs and UK grocery savings tips on our official YouTube channel <strong>@Opti-Spender</strong>, or contact our UK engineering team for support and partnerships.
             </p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:12px;">
@@ -358,7 +446,7 @@
             </span>
           </a>
           <p style="font-size:13.5px;color:var(--text-muted);max-width:36ch;margin-bottom:12px;">
-            Independent UK software and game studio crafting precision Android utility apps and richly evolving 3D simulation worlds.
+            Independent UK software engineering and game studio crafting precision Android utility apps and richly evolving 3D simulation worlds.
           </p>
           <p style="font-size:12px;color:var(--text-muted);">
             Company No. 17358298 &bull; Office 10191, 321-323 High Road, Chadwell Heath, Essex RM6 6AX, UK
@@ -379,9 +467,9 @@
           <div class="footer-col__title">Studio</div>
           <ul class="footer-links">
             <li><a href="./">Home Showcase</a></li>
+            <li><a href="./#chapter-engineering">Engineering Architecture</a></li>
             <li><a href="socials/">Socials &amp; YouTube</a></li>
             <li><a href="contact/">Contact &amp; Support</a></li>
-            <li><a href="mailto:HardenedWatchstrap10@proton.me">HardenedWatchstrap10@proton.me</a></li>
           </ul>
         </div>
 
@@ -398,7 +486,7 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 Invigorating Creations LTD. All rights reserved.</span>
-        <span>Built with precision in the United Kingdom.</span>
+        <span>Engineered with precision in the United Kingdom.</span>
       </div>
     </div>
   </footer>

@@ -1,21 +1,23 @@
 /* ==========================================================================
-   Invigorating Creations LTD — Scroll Choreography & Interactive Funnels
+   Invigorating Creations LTD — v2 Temporal & Scroll-Scrubbed Motion Engine
    ========================================================================== */
 (function () {
   'use strict';
 
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* 1. Sticky Header, Scroll Progress & Sticky Mobile App Bar */
+  /* 1. Sticky Header, Scroll Progress, Sticky Mobile Bar & Scroll-Scrubbed Parallax */
   var header = document.querySelector('.site-header');
   var progressBar = document.querySelector('.scroll-progress__bar');
   var stickyCta = document.querySelector('.mobile-sticky-cta');
   var footer = document.querySelector('.site-footer');
+  var scrubEls = document.querySelectorAll('[data-scroll-scrub]');
   var ticking = false;
 
   function updateOnScroll() {
     var scrollY = window.scrollY || window.pageYOffset || 0;
-    var docHeight = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    var vh = Math.max(window.innerHeight, 1);
+    var docHeight = Math.max(document.documentElement.scrollHeight - vh, 1);
     var ratio = Math.min(1, Math.max(0, scrollY / docHeight));
 
     if (header) {
@@ -28,10 +30,25 @@
       var footerNear = false;
       if (footer) {
         var fRect = footer.getBoundingClientRect();
-        footerNear = fRect.top < window.innerHeight + 40;
+        footerNear = fRect.top < vh + 40;
       }
-      stickyCta.classList.toggle('is-visible', scrollY > 360 && !footerNear);
+      stickyCta.classList.toggle('is-visible', scrollY > 340 && !footerNear);
     }
+
+    /* Scroll-Scrubbed Depth Parallax (compositor transform only) */
+    if (!reducedMotion.matches && scrubEls.length > 0 && window.innerWidth > 768) {
+      for (var i = 0; i < scrubEls.length; i++) {
+        var el = scrubEls[i];
+        var rect = el.getBoundingClientRect();
+        if (rect.bottom > -120 && rect.top < vh + 120) {
+          var speed = parseFloat(el.getAttribute('data-scroll-scrub') || '18');
+          var centerProgress = ((rect.top + rect.height * 0.5) / vh) - 0.5;
+          var yShift = (centerProgress * speed).toFixed(2);
+          el.style.transform = 'translate3d(0, ' + yShift + 'px, 0)';
+        }
+      }
+    }
+
     ticking = false;
   }
 
@@ -43,7 +60,37 @@
   }, { passive: true });
   updateOnScroll();
 
-  /* 2. Mobile Navigation Drawer */
+  /* 2. Cursor-Tracking Radial Spotlight Cards (rAF throttled) */
+  var spotlightCards = document.querySelectorAll('.spotlight-surface');
+  if (spotlightCards.length > 0 && window.matchMedia('(pointer: fine)').matches) {
+    var activeSpotCard = null;
+    var spotX = 0;
+    var spotY = 0;
+    var spotRaf = false;
+
+    function applySpot() {
+      if (activeSpotCard) {
+        activeSpotCard.style.setProperty('--mouse-x', spotX + 'px');
+        activeSpotCard.style.setProperty('--mouse-y', spotY + 'px');
+      }
+      spotRaf = false;
+    }
+
+    spotlightCards.forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        activeSpotCard = card;
+        spotX = Math.round(e.clientX - r.left);
+        spotY = Math.round(e.clientY - r.top);
+        if (!spotRaf) {
+          spotRaf = true;
+          window.requestAnimationFrame(applySpot);
+        }
+      }, { passive: true });
+    });
+  }
+
+  /* 3. Mobile Navigation Drawer */
   var navToggle = document.querySelector('.nav-toggle');
   var mobileDrawer = document.querySelector('.mobile-drawer');
 
@@ -70,11 +117,11 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 900) closeDrawer();
+      if (window.innerWidth > 960) closeDrawer();
     });
   }
 
-  /* 3. Scroll-Driven Reveal Animations */
+  /* 4. Staggered Scroll & Temporal Hero Reveal Animations */
   var revealEls = document.querySelectorAll('[data-reveal]');
   if (reducedMotion.matches || !('IntersectionObserver' in window)) {
     revealEls.forEach(function (el) { el.classList.add('is-visible'); });
@@ -93,12 +140,55 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
 
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   }
 
-  /* 4. Scroll-Spy Chapter Highlighter */
+  /* 5. Temporal Rolling Number Counters */
+  var counterEls = document.querySelectorAll('[data-count-to]');
+  if (counterEls.length > 0) {
+    function runCounter(el) {
+      var target = parseFloat(el.getAttribute('data-count-to') || '0');
+      var prefix = el.getAttribute('data-count-prefix') || '';
+      var suffix = el.getAttribute('data-count-suffix') || '';
+      var decimals = parseInt(el.getAttribute('data-count-decimals') || '0', 10);
+      if (reducedMotion.matches) {
+        el.textContent = prefix + target.toFixed(decimals) + suffix;
+        return;
+      }
+      var duration = 1150;
+      var start = performance.now();
+      function step(now) {
+        var t = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        var current = target * eased;
+        el.textContent = prefix + current.toFixed(decimals) + suffix;
+        if (t < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = prefix + target.toFixed(decimals) + suffix;
+        }
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var countIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runCounter(entry.target);
+            countIO.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      counterEls.forEach(function (el) { countIO.observe(el); });
+    } else {
+      counterEls.forEach(runCounter);
+    }
+  }
+
+  /* 6. Scroll-Spy Chapter Highlighter */
   var chapterPills = document.querySelectorAll('[data-chapter-link]');
   if (chapterPills.length > 0 && 'IntersectionObserver' in window) {
     var sections = [];
@@ -121,7 +211,7 @@
     sections.forEach(function (s) { spyObserver.observe(s.el); });
   }
 
-  /* 5. Kinetic Scroll-Velocity & Drift Ticker */
+  /* 7. Dual Counter-Scrolling Kinetic Ticker Ribbons */
   var ticker1 = document.getElementById('tickerTrackPrimary');
   var ticker2 = document.getElementById('tickerTrackSecondary');
   if (ticker1 && !reducedMotion.matches) {
@@ -135,7 +225,7 @@
       var currentY = window.scrollY || 0;
       var dy = currentY - lastScrollY;
       lastScrollY = currentY;
-      scrollBoost = Math.max(-140, Math.min(140, scrollBoost + dy * 0.28));
+      scrollBoost = Math.max(-160, Math.min(160, scrollBoost + dy * 0.32));
     }, { passive: true });
 
     function animateTickers(now) {
@@ -146,7 +236,7 @@
       var w1 = ticker1.firstElementChild ? ticker1.firstElementChild.offsetWidth : 960;
       if (w1 < 100) w1 = 960;
 
-      drift1 = (drift1 + dt * 28 + Math.abs(scrollBoost) * dt * 1.4) % w1;
+      drift1 = (drift1 + dt * 30 + Math.abs(scrollBoost) * dt * 1.6) % w1;
       scrollBoost *= 0.92;
 
       ticker1.style.transform = 'translate3d(' + (-drift1).toFixed(2) + 'px, 0, 0)';
@@ -154,7 +244,7 @@
       if (ticker2) {
         var w2 = ticker2.firstElementChild ? ticker2.firstElementChild.offsetWidth : 960;
         if (w2 < 100) w2 = 960;
-        drift2 = (drift2 + dt * 20 + Math.abs(scrollBoost) * dt * 1.1) % w2;
+        drift2 = (drift2 + dt * 22 + Math.abs(scrollBoost) * dt * 1.25) % w2;
         ticker2.style.transform = 'translate3d(' + (-(w2 - drift2)).toFixed(2) + 'px, 0, 0)';
       }
 
@@ -163,13 +253,104 @@
     window.requestAnimationFrame(animateTickers);
   }
 
-  /* 6. Interactive Widget: OptiSpender Live UK Unit-Price & Loyalty Simulator */
+  /* 8. Temporal Engineering Code & Telemetry Console */
+  var codeConsole = document.querySelector('[data-code-console]');
+  if (codeConsole) {
+    var snippets = [
+      {
+        status: 'Kotlin • Android Runtime • Compute: 1.4ms',
+        html:
+          '<span class="tok-cmt">// OptiSpender — Shrinkflation &amp; Loyalty Unit-Price Normaliser</span>\n' +
+          '<span class="tok-kw">fun</span> <span class="tok-fn">normalisePerKg</span>(item: GroceryListing, hasLoyalty: Boolean): Double {\n' +
+          '    <span class="tok-kw">val</span> effectiveGbp = <span class="tok-kw">if</span> (hasLoyalty) item.loyaltyPrice ?: item.shelfPrice <span class="tok-kw">else</span> item.shelfPrice\n' +
+          '    <span class="tok-kw">val</span> weightKg = item.netGrams / <span class="tok-num">1000.0</span>\n' +
+          '    <span class="tok-kw">return</span> (effectiveGbp / weightKg).<span class="tok-fn">roundCurrency</span>(<span class="tok-num">2</span>) <span class="tok-cmt">// Exposes 190g vs 200g traps</span>\n' +
+          '}'
+      },
+      {
+        status: 'C# • 3D Isometric Engine • Frame Budget: 60 FPS',
+        html:
+          '<span class="tok-cmt">// Saffronstead — Dynamic Mud-Lane Splatmap &amp; Bot Logistics</span>\n' +
+          '<span class="tok-kw">public void</span> <span class="tok-fn">RecordFootstep</span>(Vector3 worldPos, <span class="tok-kw">float</span> loadWeight) {\n' +
+          '    <span class="tok-kw">var</span> cell = terrainGrid.<span class="tok-fn">WorldToCell</span>(worldPos);\n' +
+          '    cell.mudWear = Mathf.<span class="tok-fn">Clamp01</span>(cell.mudWear + <span class="tok-num">0.035f</span> * loadWeight);\n' +
+          '    roadMesh.<span class="tok-fn">QueueDirtyChunk</span>(cell); <span class="tok-cmt">// Zero-alloc batched mesh update</span>\n' +
+          '}'
+      },
+      {
+        status: 'UK GDPR • TLS 1.3 • Third-Party Data Sale: 0%',
+        html:
+          '<span class="tok-cmt">// Invigorating Creations — Local-First Storage &amp; Privacy Architecture</span>\n' +
+          '<span class="tok-kw">const</span> StudioSecurityPolicy = {\n' +
+          '    jurisdiction: <span class="tok-str">"England &amp; Wales (UK GDPR / DPA 2018)"</span>,\n' +
+          '    saffronsteadSaves: <span class="tok-str">"100% On-Device SharedPreferences (Offline Ready)"</span>,\n' +
+          '    marketingEmailResale: <span class="tok-kw">false</span>, <span class="tok-cmt">// Strictly transactional auth &amp; support</span>\n' +
+          '    transportSecurity: <span class="tok-str">"HTTPS / TLS 1.3 + Google Play Billing"</span>\n' +
+          '};'
+      }
+    ];
+
+    var cTabs = codeConsole.querySelectorAll('[data-code-tab]');
+    var cPre = codeConsole.querySelector('[data-code-pre]');
+    var cStatus = codeConsole.querySelector('[data-code-status]');
+    var cFill = codeConsole.querySelector('[data-code-fill]');
+    var cIdx = 0;
+    var cPaused = false;
+    var cElapsed = 0;
+    var cDuration = 4800;
+    var cLast = performance.now();
+
+    function setCodeTab(idx) {
+      cIdx = idx;
+      cElapsed = 0;
+      cTabs.forEach(function (btn, i) {
+        btn.classList.toggle('is-active', i === idx);
+        btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+      if (cPre && snippets[idx]) cPre.innerHTML = snippets[idx].html;
+      if (cStatus && snippets[idx]) cStatus.textContent = snippets[idx].status;
+      if (cFill) cFill.style.transform = 'scaleX(0)';
+    }
+
+    cTabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setCodeTab(parseInt(btn.getAttribute('data-code-tab') || '0', 10));
+      });
+    });
+
+    codeConsole.addEventListener('pointerenter', function () { cPaused = true; });
+    codeConsole.addEventListener('pointerleave', function () { cPaused = false; cLast = performance.now(); });
+    codeConsole.addEventListener('focusin', function () { cPaused = true; });
+    codeConsole.addEventListener('focusout', function () { cPaused = false; cLast = performance.now(); });
+
+    setCodeTab(0);
+
+    if (!reducedMotion.matches) {
+      function tickCode(now) {
+        var dt = Math.min(100, now - cLast);
+        cLast = now;
+        if (!cPaused) {
+          cElapsed += dt;
+          if (cFill) {
+            cFill.style.transform = 'scaleX(' + Math.min(1, cElapsed / cDuration).toFixed(3) + ')';
+          }
+          if (cElapsed >= cDuration) {
+            setCodeTab((cIdx + 1) % snippets.length);
+          }
+        }
+        window.requestAnimationFrame(tickCode);
+      }
+      window.requestAnimationFrame(tickCode);
+    }
+  }
+
+  /* 9. Interactive Widget: OptiSpender Live UK Unit-Price & Loyalty Simulator */
   var simContainer = document.querySelector('[data-opti-sim]');
   if (simContainer) {
     var scenarios = {
       coffee: {
         unit: '/ 100g',
-        noteOff: 'Without loyalty cards, Aldi wins on pure unit price despite a smaller jar.',
+        noteOff: 'Without loyalty cards, Discounter C wins on pure unit price despite smaller shelf promos.',
         noteOn: 'Loyalty active: Supermarket B drops from £3.75 to £2.65/100g — saving 29% per kg!',
         items: [
           { store: 'Supermarket A (Standard Jar)', pack: '200g Gold Roast', regular: 6.50, loyalty: 6.50, unitMult: 0.5 },
@@ -180,7 +361,7 @@
       oliveoil: {
         unit: '/ Litre',
         noteOff: 'A "cheaper" £5.40 bottle is actually £10.80/L — the 750ml bottle saves £1.87/L!',
-        noteOn: 'Loyalty active: The 1L Bulk Bottle with loyalty card drops to £8.20/L — true best value.',
+        noteOn: 'Loyalty active: The 1L Tin with loyalty card drops to £8.20/L — true best value.',
         items: [
           { store: 'Small Bottle "Low Sticker"', pack: '500ml Extra Virgin', regular: 5.40, loyalty: 5.40, unitMult: 2.0 },
           { store: 'Mid-Size Family Bottle', pack: '750ml Extra Virgin', regular: 6.70, loyalty: 6.70, unitMult: 1 / 0.75 },
@@ -199,8 +380,10 @@
       }
     };
 
+    var keys = ['coffee', 'oliveoil', 'cereal'];
     var currentKey = 'coffee';
     var loyaltyActive = true;
+    var userTouchedSim = false;
     var rowsBox = simContainer.querySelector('[data-sim-rows]');
     var noteBox = simContainer.querySelector('[data-sim-note]');
     var loyaltyBtn = simContainer.querySelector('[data-loyalty-btn]');
@@ -209,6 +392,10 @@
     function renderSim() {
       var sc = scenarios[currentKey];
       if (!sc || !rowsBox) return;
+
+      tabBtns.forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-sim-tab') === currentKey);
+      });
 
       var computed = sc.items.map(function (it) {
         var price = loyaltyActive ? it.loyalty : it.regular;
@@ -254,25 +441,42 @@
       }
     }
 
+    simContainer.addEventListener('pointerdown', function () { userTouchedSim = true; }, { passive: true });
+    simContainer.addEventListener('pointerenter', function () { userTouchedSim = true; }, { passive: true });
+
     tabBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        userTouchedSim = true;
         currentKey = btn.getAttribute('data-sim-tab');
-        tabBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
         renderSim();
       });
     });
 
     if (loyaltyBtn) {
       loyaltyBtn.addEventListener('click', function () {
+        userTouchedSim = true;
         loyaltyActive = !loyaltyActive;
         renderSim();
       });
     }
 
     renderSim();
+
+    /* Gentle temporal auto-preview until user interacts */
+    if (!reducedMotion.matches) {
+      setInterval(function () {
+        if (userTouchedSim) return;
+        var rect = simContainer.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          var nextIdx = (keys.indexOf(currentKey) + 1) % keys.length;
+          currentKey = keys[nextIdx];
+          renderSim();
+        }
+      }, 5400);
+    }
   }
 
-  /* 7. Interactive Widget: Saffronstead 5-Era Homestead Evolution Explorer */
+  /* 10. Interactive Widget: Saffronstead 5-Era Homestead Evolution Explorer */
   var eraExplorer = document.querySelector('[data-era-explorer]');
   if (eraExplorer) {
     var basePath = eraExplorer.getAttribute('data-asset-prefix') || '';
@@ -319,10 +523,13 @@
     var eraTitle = eraExplorer.querySelector('[data-era-title]');
     var eraDesc = eraExplorer.querySelector('[data-era-desc]');
     var eraChips = eraExplorer.querySelector('[data-era-chips]');
+    var activeEraIdx = 0;
+    var userTouchedEra = false;
 
     function selectEra(idx) {
       var e = eras[idx];
       if (!e) return;
+      activeEraIdx = idx;
       eraBtns.forEach(function (b, i) {
         b.classList.toggle('is-active', i === idx);
         b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
@@ -340,15 +547,29 @@
       }
     }
 
+    eraExplorer.addEventListener('pointerdown', function () { userTouchedEra = true; }, { passive: true });
+    eraExplorer.addEventListener('pointerenter', function () { userTouchedEra = true; }, { passive: true });
+
     eraBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        userTouchedEra = true;
         var idx = parseInt(btn.getAttribute('data-era-idx') || '0', 10);
         selectEra(idx);
       });
     });
+
+    if (!reducedMotion.matches) {
+      setInterval(function () {
+        if (userTouchedEra) return;
+        var rect = eraExplorer.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          selectEra((activeEraIdx + 1) % eras.length);
+        }
+      }, 5200);
+    }
   }
 
-  /* 8. Copy-to-Clipboard Buttons */
+  /* 11. Copy-to-Clipboard Buttons */
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     var timer = null;
     btn.addEventListener('click', function () {
@@ -391,7 +612,7 @@
     document.body.removeChild(ta);
   }
 
-  /* 9. Client-Side Contact Form Mailto Generator */
+  /* 12. Client-Side Contact Form Mailto Generator */
   var contactForm = document.getElementById('studioContactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
