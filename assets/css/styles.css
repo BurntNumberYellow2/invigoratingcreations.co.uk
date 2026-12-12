@@ -2437,12 +2437,22 @@ html.js-motion [data-media-unzoom] {
   .telemetry-bars span {
     animation: none !important;
   }
+  .scrolly-panel {
+    transition: none !important;
+  }
+  .scrolly-panel:not(.is-active) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+  .scrolly-panel.is-active {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   [data-reveal],
   html.js-motion [data-pane-reveal],
   html.js-motion .reveal-line__inner,
   html.js-motion [data-media-unzoom],
-  .focus-pane,
-  .scrolly-panel {
+  .focus-pane {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;

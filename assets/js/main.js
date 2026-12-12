@@ -634,11 +634,34 @@
      - Wrapped in gsap.matchMedia() for strict prefers-reduced-motion support.
      ======================================================================== */
   function initScrollChoreography() {
+    /* Always keep sticky scrollytelling stage synced (instant swap under reduced-motion) */
+    var scrollyRoot = document.querySelector('[data-scrolly]');
     if (reducedMotion.matches || !window.gsap || !window.ScrollTrigger) {
-      /* Fallback: ensure all focus panes remain readable if GSAP CDN is unavailable */
-      document.querySelectorAll('.focus-pane').forEach(function (el) {
+      document.querySelectorAll('.focus-pane:not([data-scrolly-step])').forEach(function (el) {
         el.classList.add('is-focus-active');
       });
+
+      if (scrollyRoot && 'IntersectionObserver' in window) {
+        var rSteps = scrollyRoot.querySelectorAll('[data-scrolly-step]');
+        var rPanels = scrollyRoot.querySelectorAll('[data-scrolly-panel]');
+        var setStaticStep = function (idx) {
+          rSteps.forEach(function (s, i) { s.classList.toggle('is-focus-active', i === idx); });
+          rPanels.forEach(function (p, i) { p.classList.toggle('is-active', i === idx); });
+        };
+        setStaticStep(0);
+        var scrollyIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var i = parseInt(entry.target.getAttribute('data-scrolly-step') || '0', 10);
+              setStaticStep(i);
+            }
+          });
+        }, { rootMargin: '-40% 0px -40% 0px' });
+        rSteps.forEach(function (s, idx) {
+          scrollyIO.observe(s);
+          s.addEventListener('click', function () { setStaticStep(idx); });
+        });
+      }
       return;
     }
 
@@ -738,7 +761,6 @@
            active step cross-fades & scales the matching preview panel.
          - Tune step activation zone: start ('top 58%'), end ('bottom 42%')
          -------------------------------------------------------------------- */
-      var scrollyRoot = document.querySelector('[data-scrolly]');
       if (scrollyRoot) {
         var steps = scrollyRoot.querySelectorAll('[data-scrolly-step]');
         var panels = scrollyRoot.querySelectorAll('[data-scrolly-panel]');
