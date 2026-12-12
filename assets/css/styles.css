@@ -46,6 +46,7 @@
   --container: 1180px;
   --nav-h: 74px;
   --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after {
@@ -2175,25 +2176,249 @@ textarea.field-input {
 }
 
 /* ==========================================================================
+   1. Sticky Scrollytelling Section (Pinned Stage + Narrative Steps)
+   ========================================================================== */
+.scrolly-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.scrolly-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 24px;
+}
+
+.scrolly-step {
+  position: relative;
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, rgba(16, 24, 45, 0.92), rgba(8, 13, 25, 0.96));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.scrolly-step--cyan {
+  background:
+    radial-gradient(420px 240px at 92% 8%, rgba(56, 189, 248, 0.12), transparent 70%),
+    linear-gradient(155deg, rgba(15, 24, 45, 0.94), rgba(8, 13, 25, 0.97));
+}
+
+.scrolly-step--amber {
+  background:
+    radial-gradient(420px 240px at 92% 8%, rgba(245, 158, 11, 0.13), transparent 70%),
+    linear-gradient(155deg, rgba(18, 25, 43, 0.94), rgba(8, 13, 25, 0.97));
+}
+
+.scrolly-step__num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+
+.scrolly-step--amber .scrolly-step__num {
+  color: var(--amber-bright);
+}
+
+.scrolly-step__title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+
+.scrolly-stage-col {
+  position: sticky;
+  top: calc(var(--nav-h) + 26px);
+}
+
+.scrolly-stage {
+  position: relative;
+  min-height: 500px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, rgba(13, 20, 38, 0.96), rgba(6, 9, 18, 0.98));
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  padding: 24px;
+  display: grid;
+}
+
+.scrolly-panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  opacity: 0;
+  transform: scale(0.95) translate3d(0, 14px, 0);
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.52s var(--apple-ease), transform 0.62s var(--apple-ease);
+}
+
+.scrolly-panel.is-active {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.scrolly-mobile-media {
+  display: none;
+  margin-top: 20px;
+}
+
+@media (max-width: 960px) {
+  .scrolly-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .scrolly-stage-col {
+    display: none;
+  }
+  .scrolly-mobile-media {
+    display: block;
+  }
+  .scrolly-step {
+    padding: 24px 18px;
+  }
+}
+
+/* ==========================================================================
+   2. Dynamic Pane Reveals, Clip-Path Masking & Staggered Text Lines
+   ========================================================================== */
+html.js-motion [data-pane-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  clip-path: inset(0 0 14% 0 round 22px);
+  will-change: transform, opacity, clip-path;
+}
+
+.reveal-line {
+  display: block;
+  overflow: hidden;
+}
+
+.reveal-line__inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+html.js-motion .reveal-line__inner {
+  opacity: 0;
+  transform: translate3d(0, 108%, 0);
+}
+
+/* ==========================================================================
+   3. Scroll-Linked Emphasis & Viewport-Center Focus Panes
+   ========================================================================== */
+.focus-pane {
+  position: relative;
+  opacity: 0.72;
+  transform: scale(0.985) translate3d(0, 0, 0);
+  transition: opacity 0.48s var(--apple-ease), transform 0.56s var(--apple-ease);
+  will-change: transform, opacity;
+}
+
+.focus-pane::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.75), rgba(56, 189, 248, 0.55));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--apple-ease);
+  z-index: 3;
+}
+
+.focus-pane--cyan::after {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.8), rgba(52, 211, 153, 0.6));
+}
+
+.focus-pane.is-focus-active {
+  opacity: 1;
+  transform: scale(1.02) translate3d(0, 0, 0);
+  z-index: 2;
+}
+
+.focus-pane.is-focus-active::after {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .focus-pane {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  .focus-pane.is-focus-active {
+    transform: scale(1.01);
+  }
+}
+
+/* ==========================================================================
+   4. Progressive Image & Media Un-Zoom Containers (1.15 -> 1.0)
+   ========================================================================== */
+.media-frame {
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.media-frame--amber {
+  border-color: rgba(245, 158, 11, 0.36);
+}
+
+.media-frame--cyan {
+  border-color: rgba(56, 189, 248, 0.36);
+}
+
+.media-frame img,
+[data-media-unzoom] {
+  width: 100%;
+  display: block;
+  will-change: transform;
+}
+
+html.js-motion [data-media-unzoom] {
+  transform: scale(1.15) translate3d(0, 0, 0);
+}
+
+/* ==========================================================================
    Scroll-Driven & Temporal Reveal Choreography
    ========================================================================== */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.68s var(--spring), transform 0.68s var(--spring);
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.7s var(--apple-ease), transform 0.7s var(--apple-ease);
   will-change: opacity, transform;
 }
 
 [data-reveal="scale"] {
-  transform: scale(0.95) translateY(18px);
+  transform: scale(0.95) translate3d(0, 18px, 0);
 }
 
 [data-reveal="left"] {
-  transform: translateX(-24px);
+  transform: translate3d(-24px, 0, 0);
 }
 
 [data-reveal="right"] {
-  transform: translateX(24px);
+  transform: translate3d(24px, 0, 0);
 }
 
 [data-reveal].is-visible {
@@ -2212,9 +2437,15 @@ textarea.field-input {
   .telemetry-bars span {
     animation: none !important;
   }
-  [data-reveal] {
+  [data-reveal],
+  html.js-motion [data-pane-reveal],
+  html.js-motion .reveal-line__inner,
+  html.js-motion [data-media-unzoom],
+  .focus-pane,
+  .scrolly-panel {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
     transition: none !important;
   }
   .btn, .btn::after, .play-badge, .feature-card, .stage-card, [data-scroll-scrub] {

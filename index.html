@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=2.1" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.0" />
 </head>
 <body>
   <div class="ambient-canvas" aria-hidden="true">
@@ -88,8 +88,8 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <span class="eyebrow" data-reveal="up" data-delay="0"><span class="eyebrow__dot"></span>Independent UK Software &amp; 3D Game Studio</span>
-          <h1 class="display-title" data-reveal="up" data-delay="80">
-            Precision Software &amp; <span class="text-gradient-amber">Living 3D Worlds</span> Built to Perform.
+          <h1 class="display-title" data-text-reveal>
+            <span class="reveal-line"><span class="reveal-line__inner">Precision Software &amp;</span></span><span class="reveal-line"><span class="reveal-line__inner"><span class="text-gradient-amber">Living 3D Worlds</span></span></span><span class="reveal-line"><span class="reveal-line__inner">Built to Perform.</span></span>
           </h1>
           <p class="lead" data-reveal="up" data-delay="160">
             <strong>Invigorating Creations LTD</strong> engineers high-craft Android applications — from real-time UK supermarket unit-price intelligence in <strong>OptiSpender</strong> to deep, autonomous 3D farm and convoy logistics in <strong>Saffronstead</strong>.
@@ -200,13 +200,15 @@
     </div>
   </div>
 
-  <!-- Projects Scroll Chapters -->
+  <!-- Sticky Storytelling / Scrollytelling Flagship Showcase -->
   <section class="section" id="projects">
     <div class="container">
-      <div class="section-header" data-reveal="up">
+      <div class="section-header" data-pane-reveal>
         <span class="eyebrow"><span class="eyebrow__dot"></span>Product Portfolio</span>
-        <h2 class="section-title">Two Flagship Releases. Engineered From the Ground Up.</h2>
-        <p class="lead">Interactive tools that put real pounds back in UK household pockets, and rich 3D simulation systems that reward deep strategic play.</p>
+        <h2 class="section-title" data-text-reveal>
+          <span class="reveal-line"><span class="reveal-line__inner">Two Flagship Releases.</span></span><span class="reveal-line"><span class="reveal-line__inner">Engineered From the Ground Up.</span></span>
+        </h2>
+        <p class="lead">Scroll through the interactive showcase below — watch the live stage respond as you explore each layer of OptiSpender and Saffronstead.</p>
       </div>
 
       <div class="chapter-nav" aria-label="Showcase Chapters">
@@ -216,34 +218,24 @@
         <a class="chapter-pill" href="#chapter-studio" data-chapter-link="chapter-studio">04 &bull; Studio Pillars</a>
       </div>
 
-      <!-- Chapter 01: OptiSpender -->
-      <div class="spotlight spotlight--opti spotlight-surface spotlight-surface--cyan" id="chapter-optispender" data-reveal="up" style="margin-bottom:44px;">
-        <div class="spotlight-grid">
-          <div>
-            <span class="eyebrow eyebrow--cyan"><span class="eyebrow__dot"></span>Chapter 01 &bull; Smart Household Finance</span>
-            <h3 class="section-title" style="margin-top:14px;">OptiSpender: Outsmart Shrinkflation on Every UK Shop.</h3>
-            <p style="font-size:15.5px;color:var(--text-secondary);margin-top:12px;">
-              Supermarket shelf tags hide real costs behind mismatched pack weights and loyalty-only discounts. OptiSpender compares major UK grocers side-by-side and normalises every product to true cost per kilogram or litre.
+      <div class="scrolly-layout" data-scrolly>
+        <!-- Left Scrolling Narrative Panes -->
+        <div class="scrolly-steps">
+          <article class="scrolly-step scrolly-step--cyan focus-pane focus-pane--cyan is-focus-active" id="chapter-optispender" data-scrolly-step="0" data-pane-reveal>
+            <div class="scrolly-step__num">01 / 04 &bull; OptiSpender — Unit Intelligence</div>
+            <h3 class="scrolly-step__title">Outsmart Shrinkflation Across Every UK Supermarket.</h3>
+            <p style="font-size:15px;color:var(--text-secondary);">
+              Supermarket shelf tags hide real costs behind mismatched pack weights. OptiSpender compares Tesco, Asda, Sainsbury's, Morrisons, Aldi &amp; Iceland side-by-side and normalises every item to true <strong>£/kg</strong> and <strong>£/L</strong>.
             </p>
-            <ul class="feature-checklist">
-              <li><span class="check-icon check-icon--cyan">&#10003;</span><span><strong>Cross-Supermarket Comparison:</strong> Compare Tesco, Asda, Sainsbury's, Morrisons, Aldi, Iceland &amp; more in seconds.</span></li>
-              <li><span class="check-icon check-icon--cyan">&#10003;</span><span><strong>True Unit-Price Normaliser:</strong> Instantly expose 190g vs 200g shrinkflation traps with clear £/kg and £/L rankings.</span></li>
-              <li><span class="check-icon check-icon--cyan">&#10003;</span><span><strong>Loyalty &amp; Budget Optimiser:</strong> Factor in loyalty card deals, log expense targets, and start free (or unlock Pro for £2.49/mo).</span></li>
+            <ul class="feature-checklist" style="margin:18px 0;">
+              <li><span class="check-icon check-icon--cyan">&#10003;</span><span>Instant per-kg &amp; per-litre ranking exposes shrinkflation traps</span></li>
+              <li><span class="check-icon check-icon--cyan">&#10003;</span><span>Toggle loyalty card offers in real time before reaching the till</span></li>
             </ul>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <a class="btn btn--cyan" href="optispender/">Explore OptiSpender Showcase &rarr;</a>
-              <a class="play-badge play-badge--cyan" href="https://play.google.com/store/apps/details?id=com.invigoratingcreations.optispender&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">
-      <svg class="play-badge__icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M3.5 2.4C3.2 2.7 3 3.1 3 3.6v16.8c0 .5.2.9.5 1.2L13.5 12 3.5 2.4z"/><path fill="#34A853" d="M3.5 2.4L13.5 12l3.2-3.1L5.1 2.2c-.6-.35-1.2-.2-1.6.2z"/><path fill="#FBBC05" d="M16.7 8.9L13.5 12l3.2 3.1 3.9-2.25c.8-.45.8-1.25 0-1.7L16.7 8.9z"/><path fill="#EA4335" d="M13.5 12l-10 9.6c.4.4 1 .55 1.6.2l11.6-6.7L13.5 12z"/></svg>
-      <span class="play-badge__copy">
-        <span class="play-badge__kicker">Google Play</span>
-        <span class="play-badge__label">Get It Now</span>
-      </span>
-    </a>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a class="btn btn--cyan btn--sm" href="optispender/">Open OptiSpender Funnel &rarr;</a>
             </div>
-          </div>
-
-          <div data-scroll-scrub="-22">
-            <div class="sim-card spotlight-surface spotlight-surface--cyan beam-border" data-opti-sim>
+            <div class="scrolly-mobile-media">
+              <div class="sim-card spotlight-surface spotlight-surface--cyan beam-border" data-opti-sim>
       <div class="sim-header">
         <div>
           <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:3px;">Interactive Live Telemetry</div>
@@ -264,44 +256,160 @@
         <span data-sim-note>Normalising unit prices across pack sizes &amp; loyalty deals...</span>
       </div>
     </div>
-          </div>
-        </div>
-      </div>
+            </div>
+          </article>
 
-      <!-- Chapter 02: Saffronstead -->
-      <div class="spotlight spotlight--saffron spotlight-surface" id="chapter-saffronstead" data-reveal="up">
-        <div class="spotlight-grid spotlight-grid--reverse">
-          <div data-scroll-scrub="-20">
-            <div style="display:grid;gap:12px;">
-              <img src="assets/images/saffronstead-valley.png" alt="Saffronstead 3D isometric farm valley with red barn, river, wheat fields, and roadside market" style="width:100%;border-radius:16px;border:1px solid rgba(245,158,11,0.38);box-shadow:var(--shadow-lg);" />
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
-                <img src="assets/images/saffronstead-diorama.png" alt="Saffronstead 3D barn diorama" style="border-radius:12px;border:1px solid var(--border);aspect-ratio:1/1;object-fit:cover;" />
-                <img src="assets/images/saffronstead-orders.png" alt="Saffronstead farmer order cards gameplay" style="border-radius:12px;border:1px solid var(--border);aspect-ratio:1/1;object-fit:cover;" />
-                <img src="assets/images/saffronstead-upgrades.png" alt="Saffronstead riverside upgrades gameplay" style="border-radius:12px;border:1px solid var(--border);aspect-ratio:1/1;object-fit:cover;" />
+          <article class="scrolly-step scrolly-step--cyan focus-pane focus-pane--cyan" data-scrolly-step="1" data-pane-reveal>
+            <div class="scrolly-step__num">02 / 04 &bull; OptiSpender — Basket &amp; Pro Value</div>
+            <h3 class="scrolly-step__title">Built for Fast One-Handed Aisle Checks.</h3>
+            <p style="font-size:15px;color:var(--text-secondary);">
+              Track household budget targets, log expenses, and compare loyalty promotions without messy spreadsheets. Start free forever, or unlock full cross-store search with OptiSpender Pro (£2.49/month via Google Play).
+            </p>
+            <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <a class="play-badge play-badge--cyan" href="https://play.google.com/store/apps/details?id=com.invigoratingcreations.optispender&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">
+      <svg class="play-badge__icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M3.5 2.4C3.2 2.7 3 3.1 3 3.6v16.8c0 .5.2.9.5 1.2L13.5 12 3.5 2.4z"/><path fill="#34A853" d="M3.5 2.4L13.5 12l3.2-3.1L5.1 2.2c-.6-.35-1.2-.2-1.6.2z"/><path fill="#FBBC05" d="M16.7 8.9L13.5 12l3.2 3.1 3.9-2.25c.8-.45.8-1.25 0-1.7L16.7 8.9z"/><path fill="#EA4335" d="M13.5 12l-10 9.6c.4.4 1 .55 1.6.2l11.6-6.7L13.5 12z"/></svg>
+      <span class="play-badge__copy">
+        <span class="play-badge__kicker">Android • Free & Pro</span>
+        <span class="play-badge__label">Download Free on Play</span>
+      </span>
+    </a>
+            </div>
+          </article>
+
+          <article class="scrolly-step scrolly-step--amber focus-pane" id="chapter-saffronstead" data-scrolly-step="2" data-pane-reveal>
+            <div class="scrolly-step__num">03 / 04 &bull; Saffronstead — 3D Living World</div>
+            <h3 class="scrolly-step__title">Carve a Woodland Plot into a 5-Era Farm Empire.</h3>
+            <p style="font-size:15px;color:var(--text-secondary);">
+              Begin in raw wilderness and watch every footstep wear dynamic mud lanes into living terrain as you haul wheat, pumpkins, and eggs to your roadside market stand.
+            </p>
+            <ul class="feature-checklist" style="margin:18px 0;">
+              <li><span class="check-icon check-icon--amber">&#10003;</span><span>5 distinct architectural &amp; technological evolution tiers</span></li>
+              <li><span class="check-icon check-icon--amber">&#10003;</span><span>100% offline-capable local saves — zero server wait times</span></li>
+            </ul>
+            <div class="scrolly-mobile-media">
+              <div class="media-frame media-frame--amber">
+                <img src="assets/images/saffronstead-valley.png" alt="Saffronstead 3D isometric farm valley" data-media-unzoom />
               </div>
             </div>
-          </div>
+          </article>
 
-          <div>
-            <span class="eyebrow"><span class="eyebrow__dot"></span>Chapter 02 &bull; 3D Isometric Simulation</span>
-            <h3 class="section-title" style="margin-top:14px;">Saffronstead: Grow a Wilderness Plot into a Futuristic Farm Empire.</h3>
-            <p style="font-size:15.5px;color:var(--text-secondary);margin-top:12px;">
-              Every footstep wears real dynamic mud lanes into living terrain as you haul harvests to your roadside market. Evolve buildings across 5 distinct eras, deploy autonomous farm bots, and master high-volume convoy contracts.
+          <article class="scrolly-step scrolly-step--amber focus-pane" data-scrolly-step="3" data-pane-reveal>
+            <div class="scrolly-step__num">04 / 04 &bull; Saffronstead — Bots &amp; Convoys</div>
+            <h3 class="scrolly-step__title">Deploy Farm Bots &amp; Climb Global Leaderboards.</h3>
+            <p style="font-size:15px;color:var(--text-secondary);">
+              Automate harvesting with autonomous bots, upgrade boots, baskets &amp; water purifiers, fulfil timed convoy contracts, and unlock Level 5+ Public Global Leaderboards via Google Play Games.
             </p>
-            <ul class="feature-checklist">
-              <li><span class="check-icon check-icon--amber">&#10003;</span><span><strong>5-Tier Homestead Evolution:</strong> Upgrade plots, barns, water purifiers, and hauling gear from rustic timber to futuristic automation.</span></li>
-              <li><span class="check-icon check-icon--amber">&#10003;</span><span><strong>100% Offline-Capable Local Saves:</strong> Play anywhere with zero mandatory connection — zero lag, instant sessions.</span></li>
-              <li><span class="check-icon check-icon--amber">&#10003;</span><span><strong>Play Games Leaderboards &amp; Prestige:</strong> Unlock Level 5+ Global Leaderboards, achievements, Tailor cosmetics, and Prestige multipliers.</span></li>
-            </ul>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <a class="btn btn--primary" href="saffronstead/">Explore Saffronstead Showcase &rarr;</a>
+            <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <a class="btn btn--primary btn--sm" href="saffronstead/">Explore 5-Era Showcase &rarr;</a>
               <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.invigoratingcreations.saffronstead&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">
       <svg class="play-badge__icon" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M3.5 2.4C3.2 2.7 3 3.1 3 3.6v16.8c0 .5.2.9.5 1.2L13.5 12 3.5 2.4z"/><path fill="#34A853" d="M3.5 2.4L13.5 12l3.2-3.1L5.1 2.2c-.6-.35-1.2-.2-1.6.2z"/><path fill="#FBBC05" d="M16.7 8.9L13.5 12l3.2 3.1 3.9-2.25c.8-.45.8-1.25 0-1.7L16.7 8.9z"/><path fill="#EA4335" d="M13.5 12l-10 9.6c.4.4 1 .55 1.6.2l11.6-6.7L13.5 12z"/></svg>
       <span class="play-badge__copy">
-        <span class="play-badge__kicker">Google Play</span>
+        <span class="play-badge__kicker">Google Play • Android</span>
         <span class="play-badge__label">Play Free Now</span>
       </span>
     </a>
+            </div>
+            <div class="scrolly-mobile-media">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                <div class="media-frame"><img src="assets/images/saffronstead-diorama.png" alt="Saffronstead barn diorama" data-media-unzoom /></div>
+                <div class="media-frame"><img src="assets/images/saffronstead-orders.png" alt="Saffronstead order cards" data-media-unzoom /></div>
+                <div class="media-frame"><img src="assets/images/saffronstead-upgrades.png" alt="Saffronstead upgrades" data-media-unzoom /></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right Sticky Visual Stage (Pinned while left story steps scroll) -->
+        <div class="scrolly-stage-col">
+          <div class="scrolly-stage beam-border spotlight-surface spotlight-surface--cyan">
+            <!-- Panel 0: OptiSpender Live Simulator -->
+            <div class="scrolly-panel is-active" data-scrolly-panel="0">
+              <div class="sim-card spotlight-surface spotlight-surface--cyan beam-border" data-opti-sim>
+      <div class="sim-header">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:3px;">Interactive Live Telemetry</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17.5px;">UK Unit-Price &amp; Loyalty Normaliser</div>
+        </div>
+        <button type="button" class="loyalty-toggle" data-loyalty-btn aria-pressed="true">
+          <span>Loyalty Cards</span>
+          <span class="loyalty-switch" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="sim-tabs" role="tablist" aria-label="Sample UK Grocery Categories">
+        <button type="button" class="sim-tab is-active" data-sim-tab="coffee">Gold Roast Coffee</button>
+        <button type="button" class="sim-tab" data-sim-tab="oliveoil">Extra Virgin Olive Oil</button>
+        <button type="button" class="sim-tab" data-sim-tab="cereal">Oat Breakfast Clusters</button>
+      </div>
+      <div class="sim-rows" data-sim-rows></div>
+      <div class="sim-summary">
+        <span data-sim-note>Normalising unit prices across pack sizes &amp; loyalty deals...</span>
+      </div>
+    </div>
+            </div>
+
+            <!-- Panel 1: OptiSpender Value & Pricing Stage -->
+            <div class="scrolly-panel" data-scrolly-panel="1">
+              <div style="padding:18px;border-radius:18px;background:rgba(7,11,22,0.88);border:1px solid rgba(56,189,248,0.34);display:grid;gap:16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                  <div class="app-pill">
+                    <img class="app-pill__icon" src="assets/images/optispender-logo.png" alt="OptiSpender Logo" />
+                    <div>
+                      <div class="app-pill__title">OptiSpender Pro</div>
+                      <div class="app-pill__cat">Free Starter &bull; Pro £2.49/mo</div>
+                    </div>
+                  </div>
+                  <span class="eyebrow eyebrow--emerald" style="font-size:10.5px;">Google Play Billing</span>
+                </div>
+                <div class="grid-2" style="gap:12px;">
+                  <div class="detail-box">
+                    <div class="detail-box__label" style="color:var(--cyan);">6+ UK Chains</div>
+                    <p style="font-size:13px;color:var(--text-secondary);">Tesco, Asda, Sainsbury's, Morrisons, Aldi &amp; Iceland compared side-by-side.</p>
+                  </div>
+                  <div class="detail-box">
+                    <div class="detail-box__label" style="color:var(--emerald-bright);">Privacy First</div>
+                    <p style="font-size:13px;color:var(--text-secondary);">UK GDPR compliant, HTTPS/TLS secured, zero marketing email resale.</p>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+                  <span style="font-size:13px;color:var(--text-muted);">Save more on one shop than Pro costs all month.</span>
+                  <a class="btn btn--cyan btn--sm" href="optispender/">Full Pricing &amp; FAQ &rarr;</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Saffronstead 3D Valley -->
+            <div class="scrolly-panel" data-scrolly-panel="2">
+              <div class="media-frame media-frame--amber">
+                <img src="assets/images/saffronstead-valley.png" alt="Saffronstead 3D isometric farm valley with red barn, river, wheat fields, and roadside market" />
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px;">
+                <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:var(--amber-bright);">Saffronstead — 3D Isometric Valley</span>
+                <span class="chip">Dynamic Mud Terrain &bull; 5 Tiers</span>
+              </div>
+            </div>
+
+            <!-- Panel 3: Saffronstead 3-Panel Gameplay -->
+            <div class="scrolly-panel" data-scrolly-panel="3">
+              <div style="display:grid;gap:14px;">
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+                  <div class="media-frame media-frame--amber">
+                    <img src="assets/images/saffronstead-diorama.png" alt="Saffronstead 3D barn diorama" style="aspect-ratio:1/1;object-fit:cover;" />
+                  </div>
+                  <div class="media-frame media-frame--amber">
+                    <img src="assets/images/saffronstead-orders.png" alt="Saffronstead farmer order cards gameplay" style="aspect-ratio:1/1;object-fit:cover;" />
+                  </div>
+                  <div class="media-frame media-frame--amber">
+                    <img src="assets/images/saffronstead-upgrades.png" alt="Saffronstead riverside upgrades gameplay" style="aspect-ratio:1/1;object-fit:cover;" />
+                  </div>
+                </div>
+                <div class="detail-box">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                    <span class="detail-box__label">Bots &bull; Gear &bull; Level 5+ Leaderboards</span>
+                    <a class="btn btn--primary btn--sm" href="saffronstead/">Explore 5 Eras &rarr;</a>
+                  </div>
+                  <p style="font-size:13.5px;color:var(--text-secondary);">Upgrade Woven Baskets, Leather Boots &amp; Water Purifiers, deploy farm bots, and compete globally via Google Play Games.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -318,7 +426,7 @@
         <p class="lead">We write lean, deterministic code across Kotlin, C#, and modern web architectures — built for instant mobile startup, offline resilience, and strict UK data privacy.</p>
       </div>
 
-      <div data-reveal="up" data-delay="80">
+      <div data-pane-reveal>
         <div class="bento-console">
       <div class="code-window spotlight-surface spotlight-surface--cyan" data-code-console>
         <div class="code-window__bar">
@@ -384,7 +492,7 @@
       </div>
 
       <div class="grid-3">
-        <article class="feature-card feature-card--cyan spotlight-surface spotlight-surface--cyan" data-reveal="up" data-delay="0">
+        <article class="feature-card feature-card--cyan spotlight-surface spotlight-surface--cyan focus-pane focus-pane--cyan" data-pane-reveal>
           <div class="feature-card__icon feature-card__icon--cyan">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           </div>
@@ -392,7 +500,7 @@
           <p class="feature-card__text">Clean data pipelines, instant unit normalisation, and responsive native Android interfaces designed for effortless one-handed mobile clarity.</p>
         </article>
 
-        <article class="feature-card feature-card--amber spotlight-surface" data-reveal="up" data-delay="90">
+        <article class="feature-card feature-card--amber spotlight-surface focus-pane" data-pane-reveal>
           <div class="feature-card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
           </div>
@@ -400,7 +508,7 @@
           <p class="feature-card__text">Dynamic mud terrain that remembers your routes, autonomous bot logistics, and rewarding 5-tier architectural upgrades that feel genuinely alive.</p>
         </article>
 
-        <article class="feature-card spotlight-surface" data-reveal="up" data-delay="180">
+        <article class="feature-card spotlight-surface focus-pane focus-pane--cyan" data-pane-reveal>
           <div class="feature-card__icon feature-card__icon--emerald">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
@@ -492,6 +600,8 @@
   </footer>
 
   
-  <script src="assets/js/main.js?v=2.1"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="assets/js/main.js?v=3.0"></script>
 </body>
 </html>

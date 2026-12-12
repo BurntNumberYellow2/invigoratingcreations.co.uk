@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../../assets/css/styles.css?v=2.1" />
+  <link rel="stylesheet" href="../../../assets/css/styles.css?v=3.0" />
 </head>
 <body class="has-sticky-cta">
   <div class="ambient-canvas" aria-hidden="true">
@@ -88,8 +88,8 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <span class="eyebrow" data-reveal="up" data-delay="0"><span class="eyebrow__dot"></span>3D Isometric Farm &amp; Logistics Tycoon</span>
-          <h1 class="display-title" data-reveal="up" data-delay="80">
-            Carve the Wilderness. <span class="text-gradient-amber">Command a Futuristic</span> Harvest Empire.
+          <h1 class="display-title" data-text-reveal>
+            <span class="reveal-line"><span class="reveal-line__inner">Carve the Wilderness.</span></span><span class="reveal-line"><span class="reveal-line__inner"><span class="text-gradient-amber">Command a Futuristic</span></span></span><span class="reveal-line"><span class="reveal-line__inner">Harvest Empire.</span></span>
           </h1>
           <p class="lead" data-reveal="up" data-delay="160">
             <strong>Saffronstead</strong> takes you from a lone woodland clearing and mud-worn footpaths to an automated 5-tier agricultural dynasty. Cultivate organic crops, deploy smart farm bots, fulfil timed convoy contracts, and climb Global Play Games Leaderboards — online or 100% offline.
@@ -114,7 +114,9 @@
 
         <div data-reveal="scale" data-delay="160" data-scroll-scrub="-18">
           <div class="stage-card stage-card--amber spotlight-surface beam-border" style="padding:14px;">
-            <img src="../../../assets/images/saffronstead-valley.png" alt="Saffronstead 3D isometric farm valley with red barn, river bridge, wheat plots, and roadside market" style="width:100%;border-radius:16px;border:1px solid rgba(245,158,11,0.38);" />
+            <div class="media-frame media-frame--amber">
+              <img src="../../../assets/images/saffronstead-valley.png" alt="Saffronstead 3D isometric farm valley with red barn, river bridge, wheat plots, and roadside market" data-media-unzoom />
+            </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 6px 4px;flex-wrap:wrap;">
               <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--amber-bright);">Living 3D Isometric Homestead</span>
               <span style="font-size:12px;color:var(--text-muted);">5 Building Tiers &bull; Dynamic Terrain</span>
@@ -185,24 +187,30 @@
       </div>
 
       <div class="grid-3">
-        <article class="feature-card feature-card--amber spotlight-surface" data-reveal="up" data-delay="0">
-          <img class="feature-card__media" src="../../../assets/images/saffronstead-diorama.png" alt="Saffronstead 3D isometric barn, wheat plot, pumpkin patch, and trees" />
+        <article class="feature-card feature-card--amber spotlight-surface focus-pane" data-pane-reveal>
+          <div class="media-frame media-frame--amber">
+            <img class="feature-card__media" src="../../../assets/images/saffronstead-diorama.png" alt="Saffronstead 3D isometric barn, wheat plot, pumpkin patch, and trees" data-media-unzoom />
+          </div>
           <h3 class="feature-card__title">1. 5-Tier 3D Isometric Farm</h3>
           <p class="feature-card__text">
             Expand across lush riverside plots, cultivate organic wheat, pumpkins, and poultry, and evolve every barn and production station across 5 visual and mechanical tiers.
           </p>
         </article>
 
-        <article class="feature-card feature-card--amber spotlight-surface" data-reveal="up" data-delay="90">
-          <img class="feature-card__media" src="../../../assets/images/saffronstead-orders.png" alt="Saffronstead gameplay screenshot showing farmer near chicken pen with wheat and egg order cards" />
+        <article class="feature-card feature-card--amber spotlight-surface focus-pane" data-pane-reveal>
+          <div class="media-frame media-frame--amber">
+            <img class="feature-card__media" src="../../../assets/images/saffronstead-orders.png" alt="Saffronstead gameplay screenshot showing farmer near chicken pen with wheat and egg order cards" data-media-unzoom />
+          </div>
           <h3 class="feature-card__title">2. Dynamic Mud Lanes &amp; Market Orders</h3>
           <p class="feature-card__text">
             Watch grassy fields wear naturally into mud footpaths along your busiest hauling routes! Serve smart market visitors and juggle multi-item order cards for bonus payouts.
           </p>
         </article>
 
-        <article class="feature-card feature-card--amber spotlight-surface" data-reveal="up" data-delay="180">
-          <img class="feature-card__media" src="../../../assets/images/saffronstead-upgrades.png" alt="Saffronstead gameplay screenshot showing river, farm plots, and upgrade panels for Woven Basket, Leather Boots, and Water Purifier" />
+        <article class="feature-card feature-card--amber spotlight-surface focus-pane" data-pane-reveal>
+          <div class="media-frame media-frame--amber">
+            <img class="feature-card__media" src="../../../assets/images/saffronstead-upgrades.png" alt="Saffronstead gameplay screenshot showing river, farm plots, and upgrade panels for Woven Basket, Leather Boots, and Water Purifier" data-media-unzoom />
+          </div>
           <h3 class="feature-card__title">3. Bots, Gear &amp; Convoy Contracts</h3>
           <p class="feature-card__text">
             Craft Leather Boots, Woven Baskets, and Water Purifiers, deploy automated farm bots, fulfil lucrative convoy orders, and Prestige for permanent empire multipliers.
@@ -352,6 +360,8 @@
       </div>
       <a class="btn btn--primary btn--sm" href="https://play.google.com/store/apps/details?id=com.invigoratingcreations.saffronstead&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">Play Now &nearr;</a>
     </div>
-  <script src="../../../assets/js/main.js?v=2.1"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="../../../assets/js/main.js?v=3.0"></script>
 </body>
 </html>

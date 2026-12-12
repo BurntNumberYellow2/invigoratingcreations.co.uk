@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/styles.css?v=2.1" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=3.0" />
 </head>
 <body class="has-sticky-cta">
   <div class="ambient-canvas" aria-hidden="true">
@@ -91,8 +91,8 @@
             <img src="../assets/images/optispender-logo.png" alt="OptiSpender App Icon" width="52" height="52" style="border-radius:14px;border:1px solid rgba(56,189,248,0.5);box-shadow:0 0 24px rgba(56,189,248,0.28);" />
             <span class="eyebrow eyebrow--cyan"><span class="eyebrow__dot"></span>UK Grocery Savings &amp; Unit-Price App</span>
           </div>
-          <h1 class="display-title" data-reveal="up" data-delay="80">
-            Stop Overpaying at the Till. <span class="text-gradient-cyan">Spot True Value</span> in Seconds.
+          <h1 class="display-title" data-text-reveal>
+            <span class="reveal-line"><span class="reveal-line__inner">Stop Overpaying at the Till.</span></span><span class="reveal-line"><span class="reveal-line__inner"><span class="text-gradient-cyan">Spot True Value</span> in Seconds.</span></span>
           </h1>
           <p class="lead" data-reveal="up" data-delay="160">
             <strong>OptiSpender</strong> compares grocery prices across major UK supermarkets — Tesco, Asda, Sainsbury's, Morrisons, Aldi, Iceland &amp; more — normalising every pack size to <strong>£/kg</strong> and <strong>£/litre</strong> while tracking loyalty card deals and household budgets.
@@ -346,6 +346,8 @@
       </div>
       <a class="btn btn--cyan btn--sm" href="https://play.google.com/store/apps/details?id=com.invigoratingcreations.optispender&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">Get on Play &nearr;</a>
     </div>
-  <script src="../assets/js/main.js?v=2.1"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="../assets/js/main.js?v=3.0"></script>
 </body>
 </html>

@@ -35,8 +35,8 @@
       stickyCta.classList.toggle('is-visible', scrollY > 340 && !footerNear);
     }
 
-    /* Scroll-Scrubbed Depth Parallax (compositor transform only) */
-    if (!reducedMotion.matches && scrubEls.length > 0 && window.innerWidth > 768) {
+    /* Scroll-Scrubbed Depth Parallax fallback (only runs if GSAP ScrollTrigger is absent) */
+    if (!reducedMotion.matches && !window.ScrollTrigger && scrubEls.length > 0 && window.innerWidth > 768) {
       for (var i = 0; i < scrubEls.length; i++) {
         var el = scrubEls[i];
         var rect = el.getBoundingClientRect();
@@ -345,8 +345,7 @@
   }
 
   /* 9. Interactive Widget: OptiSpender Live UK Unit-Price & Loyalty Simulator */
-  var simContainer = document.querySelector('[data-opti-sim]');
-  if (simContainer) {
+  document.querySelectorAll('[data-opti-sim]').forEach(function (simContainer) {
     var scenarios = {
       coffee: {
         unit: '/ 100g',
@@ -474,7 +473,7 @@
         }
       }, 5400);
     }
-  }
+  });
 
   /* 10. Interactive Widget: Saffronstead 5-Era Homestead Evolution Explorer */
   var eraExplorer = document.querySelector('[data-era-explorer]');
@@ -628,4 +627,200 @@
       window.location.href = 'mailto:HardenedWatchstrap10@proton.me?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
   }
+
+  /* ========================================================================
+     13. GSAP 3 + ScrollTrigger Apple-Like Scroll Choreography
+     - Uses GPU-composited properties only (transform, opacity, clip-path).
+     - Wrapped in gsap.matchMedia() for strict prefers-reduced-motion support.
+     ======================================================================== */
+  function initScrollChoreography() {
+    if (reducedMotion.matches || !window.gsap || !window.ScrollTrigger) {
+      /* Fallback: ensure all focus panes remain readable if GSAP CDN is unavailable */
+      document.querySelectorAll('.focus-pane').forEach(function (el) {
+        el.classList.add('is-focus-active');
+      });
+      return;
+    }
+
+    var gsap = window.gsap;
+    var ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* Enable masked initial states only once GSAP is confirmed ready */
+    document.documentElement.classList.add('js-motion');
+
+    var mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', function () {
+      /* --------------------------------------------------------------------
+         A. Staggered Line-Mask Text Reveals ([data-text-reveal])
+         - Tune speed: duration (0.88s) & stagger (0.08s)
+         - Tune trigger: start ('top 88%')
+         -------------------------------------------------------------------- */
+      gsap.utils.toArray('[data-text-reveal]').forEach(function (block) {
+        var lines = block.querySelectorAll('.reveal-line__inner');
+        if (!lines.length) return;
+        var isHero = !!block.closest('.hero');
+
+        gsap.fromTo(
+          lines,
+          { yPercent: 108, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.9,
+            stagger: 0.08,
+            ease: 'power4.out', /* Apple-like exponential deceleration */
+            delay: isHero ? 0.08 : 0,
+            scrollTrigger: isHero ? undefined : {
+              trigger: block,
+              start: 'top 88%',
+              once: true
+            }
+          }
+        );
+      });
+
+      /* --------------------------------------------------------------------
+         B. Dynamic Clip-Path Pane Reveals ([data-pane-reveal])
+         - Tune trigger: start ('top 86%')
+         - Tune speed: duration (0.95s)
+         -------------------------------------------------------------------- */
+      gsap.utils.toArray('[data-pane-reveal]').forEach(function (pane) {
+        gsap.fromTo(
+          pane,
+          {
+            opacity: 0,
+            y: 28,
+            clipPath: 'inset(0 0 14% 0 round 22px)'
+          },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: 'inset(0 0 0% 0 round 22px)',
+            duration: 0.95,
+            ease: 'power3.out',
+            clearProps: 'clipPath,transform',
+            scrollTrigger: {
+              trigger: pane,
+              start: 'top 86%',
+              once: true
+            }
+          }
+        );
+      });
+
+      /* --------------------------------------------------------------------
+         C. Progressive Image Un-Zoom (1.15 -> 1.0) inside overflow-hidden
+         - Tune scrub smoothness: scrub (0.75 = 750ms silky catch-up)
+         - Tune range: start ('top 94%') to end ('center 52%')
+         -------------------------------------------------------------------- */
+      gsap.utils.toArray('[data-media-unzoom]').forEach(function (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.15 },
+          {
+            scale: 1.0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.closest('.media-frame') || img,
+              start: 'top 94%',
+              end: 'center 52%',
+              scrub: 0.75
+            }
+          }
+        );
+      });
+
+      /* --------------------------------------------------------------------
+         D. Sticky Scrollytelling Section (.scrolly-layout)
+         - Desktop: Sticky visual stage stays pinned while steps scroll past;
+           active step cross-fades & scales the matching preview panel.
+         - Tune step activation zone: start ('top 58%'), end ('bottom 42%')
+         -------------------------------------------------------------------- */
+      var scrollyRoot = document.querySelector('[data-scrolly]');
+      if (scrollyRoot) {
+        var steps = scrollyRoot.querySelectorAll('[data-scrolly-step]');
+        var panels = scrollyRoot.querySelectorAll('[data-scrolly-panel]');
+        var currentStepIdx = -1;
+
+        function activateScrollyStep(idx) {
+          if (idx === currentStepIdx) return;
+          currentStepIdx = idx;
+
+          steps.forEach(function (s, i) {
+            s.classList.toggle('is-focus-active', i === idx);
+          });
+
+          panels.forEach(function (panel, i) {
+            var active = i === idx;
+            panel.classList.toggle('is-active', active);
+            gsap.to(panel, {
+              opacity: active ? 1 : 0,
+              scale: active ? 1 : 0.95,
+              y: active ? 0 : 14,
+              duration: 0.52,
+              ease: 'power3.out',
+              overwrite: 'auto'
+            });
+          });
+        }
+
+        activateScrollyStep(0);
+
+        steps.forEach(function (step, idx) {
+          ScrollTrigger.create({
+            trigger: step,
+            start: 'top 58%',
+            end: 'bottom 42%',
+            onEnter: function () { activateScrollyStep(idx); },
+            onEnterBack: function () { activateScrollyStep(idx); }
+          });
+
+          step.addEventListener('click', function () { activateScrollyStep(idx); });
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         E. Scroll-Linked Viewport-Center Focus Panes (.focus-pane)
+         - Highlights cards passing through center of viewport (1.02 scale,
+           100% opacity, subtle border glow) while dimming adjacent cards.
+         - Excludes [data-scrolly-step] which has its own coupled trigger.
+         -------------------------------------------------------------------- */
+      gsap.utils.toArray('.focus-pane:not([data-scrolly-step])').forEach(function (pane) {
+        ScrollTrigger.create({
+          trigger: pane,
+          start: 'top 74%',
+          end: 'bottom 26%',
+          toggleClass: { targets: pane, className: 'is-focus-active' }
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         F. Scrubbed Parallax Depth Offsets ([data-scroll-scrub]) on Desktop
+         - Tune depth travel via data-scroll-scrub="-24" attribute on HTML.
+         -------------------------------------------------------------------- */
+      if (window.innerWidth > 960) {
+        gsap.utils.toArray('[data-scroll-scrub]').forEach(function (el) {
+          var travel = parseFloat(el.getAttribute('data-scroll-scrub') || '-20');
+          gsap.fromTo(
+            el,
+            { y: -travel },
+            {
+              y: travel,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.65
+              }
+            }
+          );
+        });
+      }
+    });
+  }
+
+  initScrollChoreography();
 })();
