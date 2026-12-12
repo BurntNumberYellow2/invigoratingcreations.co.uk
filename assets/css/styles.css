@@ -847,9 +847,18 @@ button, input, select, textarea {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.14fr 0.86fr;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
   gap: 44px;
   align-items: center;
+}
+
+.hero-grid > *,
+.spotlight-grid > *,
+.bento-console > *,
+.grid-3 > *,
+.grid-2 > *,
+.contact-grid > * {
+  min-width: 0;
 }
 
 .hero-copy {
@@ -903,7 +912,7 @@ button, input, select, textarea {
 
 @media (max-width: 960px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 34px;
   }
   .metrics-strip {
@@ -1260,7 +1269,7 @@ button, input, select, textarea {
   }
   .spotlight-grid,
   .spotlight-grid--reverse {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
 }
@@ -1331,6 +1340,9 @@ button, input, select, textarea {
    Interactive Widget 1: OptiSpender Live UK Unit-Price & Loyalty Simulator
    ========================================================================== */
 .sim-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border-radius: var(--radius-lg);
   background: rgba(7, 11, 22, 0.92);
   border: 1px solid rgba(56, 189, 248, 0.32);
@@ -1534,8 +1546,16 @@ button, input, select, textarea {
   .sim-card {
     padding: 16px;
   }
+  .sim-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .sim-tab {
+    flex: 1 1 auto;
+    text-align: center;
+  }
   .sim-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .sim-shelf {
     grid-column: 1 / 2;

@@ -260,11 +260,11 @@
       {
         status: 'Kotlin • Android Runtime • Compute: 1.4ms',
         html:
-          '<span class="tok-cmt">// OptiSpender — Shrinkflation &amp; Loyalty Unit-Price Normaliser</span>\n' +
-          '<span class="tok-kw">fun</span> <span class="tok-fn">normalisePerKg</span>(item: GroceryListing, hasLoyalty: Boolean): Double {\n' +
-          '    <span class="tok-kw">val</span> effectiveGbp = <span class="tok-kw">if</span> (hasLoyalty) item.loyaltyPrice ?: item.shelfPrice <span class="tok-kw">else</span> item.shelfPrice\n' +
-          '    <span class="tok-kw">val</span> weightKg = item.netGrams / <span class="tok-num">1000.0</span>\n' +
-          '    <span class="tok-kw">return</span> (effectiveGbp / weightKg).<span class="tok-fn">roundCurrency</span>(<span class="tok-num">2</span>) <span class="tok-cmt">// Exposes 190g vs 200g traps</span>\n' +
+          '<span class="tok-cmt">// OptiSpender — Shrinkflation &amp; Loyalty Unit-Price Engine</span>\n' +
+          '<span class="tok-kw">fun</span> <span class="tok-fn">normalisePerKg</span>(item: GroceryItem, loyalty: Boolean): Double {\n' +
+          '    <span class="tok-kw">val</span> gbp = <span class="tok-kw">if</span> (loyalty) item.cardPrice ?: item.price <span class="tok-kw">else</span> item.price\n' +
+          '    <span class="tok-kw">val</span> kg = item.netGrams / <span class="tok-num">1000.0</span> <span class="tok-cmt">// Exposes 190g vs 200g traps</span>\n' +
+          '    <span class="tok-kw">return</span> (gbp / kg).<span class="tok-fn">roundCurrency</span>(<span class="tok-num">2</span>)\n' +
           '}'
       },
       {
